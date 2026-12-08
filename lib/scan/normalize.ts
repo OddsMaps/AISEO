@@ -1,0 +1,38 @@
+/** trim, lowercase, strip protocol, www., path, query, hash, port and trailing dots. */
+export function normalizeDomain(input: string): string {
+  let d = input.trim().toLowerCase();
+  d = d.replace(/^[a-z]+:\/\//, "");
+  d = d.split(/[/?#]/)[0] ?? "";
+  d = d.replace(/:\d+$/, "").replace(/^www\./, "").replace(/\.+$/, "");
+  return d;
+}
+
+// Labels of 1-63 chars, letters/digits/hyphens, no leading/trailing hyphen.
+// TLD 2-24 letters; supports subdomains and multi-part TLDs like .co.uk.
+const DOMAIN_RE = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+
+export function isValidDomain(domain: string): boolean {
+  return DOMAIN_RE.test(domain);
+}
+
+/** Stable 32-bit hash (FNV-1a), used for seeded mock scores and monogram colors. */
+export function hashString(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** Small seeded PRNG (mulberry32). */
+export function seeded(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
