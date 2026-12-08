@@ -95,7 +95,7 @@ export function SearchBar({
         animate={shakeKey ? { x: [0, -4, 4, -4, 0] } : undefined}
         transition={{ duration: 0.32 }}
         className={cn(
-          "flex flex-col gap-2 rounded-[28px] border border-border bg-card p-2 shadow-e2 transition-[box-shadow,transform,border-color] duration-200 ease-standard sm:flex-row sm:items-center sm:rounded-full",
+          "search-halo flex flex-col gap-2 rounded-[28px] border border-transparent bg-card p-2 shadow-e2 transition-[box-shadow,transform,border-color] duration-200 ease-standard sm:flex-row sm:items-center sm:rounded-full",
           focused && "border-primary/60 shadow-e3 ring-2 ring-primary/70 motion-safe:sm:scale-[1.01]",
           error && "border-red ring-2 ring-red/60",
         )}
