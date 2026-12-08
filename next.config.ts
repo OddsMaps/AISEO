@@ -1,9 +1,29 @@
 import type { NextConfig } from "next";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com";
+const canonicalHost = new URL(siteUrl).host;
+const altHost = canonicalHost.startsWith("www.") ? canonicalHost.slice(4) : `www.${canonicalHost}`;
+const indexNowKey = process.env.INDEXNOW_KEY;
+
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.posthog.com https://connect.facebook.net",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://www.google.com https://*.gstatic.com https://icons.duckduckgo.com https://www.facebook.com",
+  "font-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.posthog.com https://www.facebook.com",
+  "frame-src https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  trailingSlash: false, // one convention: no trailing slash
+  poweredByHeader: false,
+  images: { formats: ["image/avif", "image/webp"] },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +31,33 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    // One host: 301 the alternate (www / non-www) host to the canonical one.
+    return [{ source: "/:path*", has: [{ type: "host", value: altHost }], destination: `${siteUrl}/:path*`, permanent: true }];
+  },
+  async rewrites() {
+    return [
+      { source: "/blog/:slug.md", destination: "/md/blog/:slug" },
+      { source: "/guides/:slug.md", destination: "/md/guides/:slug" },
+      ...(indexNowKey ? [{ source: `/${indexNowKey}.txt`, destination: "/indexnow-key" }] : []),
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "Content-Security-Policy", value: csp },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      { source: "/md/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
   },
 };
 

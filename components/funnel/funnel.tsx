@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft, Building2, Car, CheckCircle2, Clock, Crown, Globe, Heart, Lock, MapPin, Megaphone,
@@ -523,9 +524,9 @@ function Nurture({ email, onClose }: { email: string; onClose?: () => void }) {
         We&apos;ll send it to <strong className="text-ink">{email}</strong>. In the meantime, our free guides explain how AI decides who to recommend.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <a href="/blog" className="inline-flex h-11 items-center rounded-full bg-primary px-5 font-medium text-on-primary hover:bg-primary-hover">
+        <Link href="/blog" className="inline-flex h-11 items-center rounded-full bg-primary px-5 font-medium text-on-primary hover:bg-primary-hover">
           Browse free resources
-        </a>
+        </Link>
         {siteConfig.bookingUrl ? (
           <a href={siteConfig.bookingUrl} target="_blank" rel="noopener" className="link-underline text-sm text-muted hover:text-ink">
             Want to talk anyway? Book here

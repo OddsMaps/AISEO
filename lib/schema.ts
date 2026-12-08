@@ -74,7 +74,7 @@ export function article(opts: { type?: "Article" | "BlogPosting"; headline: stri
     description: opts.description,
     url: url(opts.path),
     mainEntityOfPage: url(opts.path),
-    image: opts.image ? url(opts.image) : url(`${opts.path}/opengraph-image`),
+    image: opts.image ? url(opts.image) : url("/opengraph-image"),
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     publisher: { "@id": ORG_ID },

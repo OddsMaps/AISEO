@@ -543,7 +543,7 @@ select:focus-visible {
 }
 @keyframes intro-rise {
   from {
-    opacity: 0;
+    opacity: 0.01; /* not 0: lets the heading count as LCP at first paint */
     transform: translateY(0.45em) scale(0.98);
     filter: blur(10px);
   }

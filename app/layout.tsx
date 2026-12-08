@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { default: `Get Recommended by ChatGPT & AI Search | ${siteConfig.name}`, template: `%s | ${siteConfig.name}` },
   description: siteConfig.definition,
   applicationName: siteConfig.name,
+  alternates: { types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: `${siteConfig.name} Blog` }] } },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
