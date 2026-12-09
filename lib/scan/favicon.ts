@@ -14,21 +14,41 @@ export function monogram(domain: string) {
   };
 }
 
+const cache = new Map<string, Promise<string | null>>();
+
+function load(src: string, minWidth: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    img.decoding = "async";
+    const t = setTimeout(() => resolve(false), 9000);
+    img.onload = () => {
+      clearTimeout(t);
+      resolve(img.naturalWidth > minWidth || (img.naturalWidth === 0 && src.startsWith("/api/")));
+    };
+    img.onerror = () => {
+      clearTimeout(t);
+      resolve(false);
+    };
+    img.src = src;
+  });
+}
+
 /**
- * Try each source in turn. A source "fails" if it errors or returns the
- * generic default icon (naturalWidth <= 16). Resolves null for monogram.
+ * Our own /api/favicon proxy does the heavy lifting (aggregators, the site's
+ * link tags, /favicon.ico, www variants). If it is unreachable, fall back to
+ * the aggregators directly. Resolves null only when nothing real exists, and
+ * the caller shows a lettermark.
  */
 export function resolveFavicon(domain: string): Promise<string | null> {
-  const sources = faviconSources(domain);
-  return new Promise((resolve) => {
-    const tryAt = (i: number) => {
-      if (i >= sources.length) return resolve(null);
-      const img = new Image();
-      img.referrerPolicy = "no-referrer";
-      img.onload = () => (img.naturalWidth > 16 ? resolve(sources[i]) : tryAt(i + 1));
-      img.onerror = () => tryAt(i + 1);
-      img.src = sources[i];
-    };
-    tryAt(0);
-  });
+  const hit = cache.get(domain);
+  if (hit) return hit;
+  const p = (async () => {
+    const own = `/api/favicon?d=${encodeURIComponent(domain)}`;
+    if (await load(own, 0)) return own;
+    for (const src of faviconSources(domain)) if (await load(src, 16)) return src;
+    return null;
+  })();
+  cache.set(domain, p);
+  return p;
 }

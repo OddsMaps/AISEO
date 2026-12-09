@@ -1,15 +1,28 @@
-/** trim, lowercase, strip protocol, www., path, query, hash, port and trailing dots. */
+/**
+ * Turn whatever someone pastes into a bare host: trims, lowercases, strips
+ * protocol (even malformed ones like "https//"), credentials, www., path,
+ * query, hash, port and trailing dots, and converts unicode domains to punycode.
+ */
 export function normalizeDomain(input: string): string {
-  let d = input.trim().toLowerCase();
-  d = d.replace(/^[a-z]+:\/\//, "");
-  d = d.split(/[/?#]/)[0] ?? "";
-  d = d.replace(/:\d+$/, "").replace(/^www\./, "").replace(/\.+$/, "");
+  let d = input.trim().toLowerCase().replace(/\s+/g, "");
+  d = d.replace(/^[a-z][a-z0-9+.-]*:\/\/+/, "").replace(/^https?:\/*/, "").replace(/^(?:https?)\/\/+/, "").replace(/^\/+/, "");
+  d = d.split(/[/?#\\]/)[0] ?? "";
+  d = d.replace(/^.*@/, "");
+  d = d.replace(/:\d*$/, "").replace(/\.+$/, "").replace(/^\.+/, "");
+  if (/[^\x00-\x7f]/.test(d)) {
+    try {
+      d = new URL(`http://${d}`).hostname;
+    } catch {
+      /* leave as is; validation rejects it */
+    }
+  }
+  d = d.replace(/^www\d*\./, "");
   return d;
 }
 
 // Labels of 1-63 chars, letters/digits/hyphens, no leading/trailing hyphen.
 // TLD 2-24 letters; supports subdomains and multi-part TLDs like .co.uk.
-const DOMAIN_RE = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+const DOMAIN_RE = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,24}|xn--[a-z0-9-]{1,59})$/;
 
 export function isValidDomain(domain: string): boolean {
   return DOMAIN_RE.test(domain);
