@@ -1,29 +1,22 @@
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/motion/aurora";
 import { HeroScanner } from "@/components/hero/hero-scanner";
-import { FloatingCards } from "@/components/hero/floating-cards";
-import { Spotlight } from "@/components/motion/spotlight";
+import { HeroPlanet } from "@/components/hero/hero-planet";
+import { engines } from "@/lib/config";
 
 const d = (ms: number) => ({ "--d": ms }) as React.CSSProperties;
 const LINE1 = "Is AI recommending your business,".split(" ");
-import { engines } from "@/lib/config";
 
 /** Server-rendered copy with the scanner as a client island. */
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[92svh] items-center overflow-hidden pb-16 pt-32" aria-labelledby="hero-title">
+    <section className="hero hero-dark forest relative isolate flex min-h-[100svh] flex-col items-center overflow-hidden pt-28 md:pt-32" aria-labelledby="hero-title">
       <Aurora />
       <div aria-hidden className="hero-beam" />
       <div aria-hidden className="hero-rays" />
-      <div aria-hidden className="hero-horizon" />
       <div aria-hidden className="hero-rule hidden md:block" />
-      <span aria-hidden className="hero-cross left-[6%] top-[22%] hidden md:block" />
-      <span aria-hidden className="hero-cross right-[6%] top-[58%] hidden md:block" />
-      <div aria-hidden className="dot-grid absolute inset-0 -z-10" />
-      <Spotlight />
-      <FloatingCards />
-      <div className="container-site flex flex-col items-center text-center">
+      <div className="container-site relative z-10 flex flex-col items-center text-center">
         <Link
           href="/features"
           style={d(0)}
@@ -51,23 +44,12 @@ export function Hero() {
         </p>
 
         <div className="intro-pop mt-10 flex w-full justify-center" style={d(900)}>
-          <HeroScanner source="hero" />
+          <HeroScanner source="hero" showEngines={false} />
         </div>
 
-        {/* TODO: replace placeholder numbers with real client data before launch */}
-        <p style={d(1100)} className="intro mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted">
-          <span className="inline-flex text-green" aria-label="5 out of 5 stars">
-            {Array.from({ length: 5 }, (_, i) => (
-              <Star key={i} className="size-4 fill-current" aria-hidden />
-            ))}
-          </span>
-          <span>Trusted by 500+ dealerships &amp; practices</span>
-          <span aria-hidden>·</span>
-          <span>No credit card</span>
-          <span aria-hidden>·</span>
-          <span>No obligation</span>
-        </p>
+
       </div>
+      <HeroPlanet />
     </section>
   );
 }

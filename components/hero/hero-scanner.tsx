@@ -28,7 +28,7 @@ const STEP_MS = 1000;
 
 type Phase = { kind: "idle" } | { kind: "scanning"; domain: string } | { kind: "result"; result: ScanResult };
 
-export function HeroScanner({ source = "hero" }: { source?: string }) {
+export function HeroScanner({ source = "hero", showEngines = true }: { source?: string; showEngines?: boolean }) {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const { setLastScan } = useFunnel();
 
@@ -47,9 +47,11 @@ export function HeroScanner({ source = "hero" }: { source?: string }) {
             exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.2 } }}
           >
             <SearchBar onScan={start} />
-            <div className="mt-6">
-              <EngineStrip />
-            </div>
+            {showEngines && (
+              <div className="mt-6">
+                <EngineStrip />
+              </div>
+            )}
           </motion.div>
         )}
         {phase.kind === "scanning" && (

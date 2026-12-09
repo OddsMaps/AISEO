@@ -6,7 +6,7 @@ export const comparisons: Comparison[] = [
     description: "An honest comparison of an AI search visibility platform and a traditional SEO agency for local businesses.",
     answer: "A traditional SEO agency focuses on ranking your website in Google's list of results. ROAR focuses on getting your business named inside AI answers from ChatGPT, Gemini, Perplexity and Google AI Overviews, and tracks those answers directly. Many businesses benefit from both.",
     head: ["", "ROAR", "Traditional SEO agency"],
-    rows: [["Primary goal", "Be recommended in AI answers", "Rank pages in Google"], ["Tracks AI engines", "Yes, 6 engines", "Rarely"], ["Industry focus", "Auto, aesthetics, dental, home services", "Usually generalist"], ["Reporting", "Prompt-level AI visibility + rankings", "Keyword rankings and traffic"], ["Content style", "Answer-first, built to be quoted", "Keyword-targeted"]],
+    rows: [["Primary goal", "Be recommended in AI answers", "Rank pages in Google"], ["Tracks AI engines", "Yes, 6 engines", "Rarely"], ["Industry focus", "Any business, with proven industry playbooks", "Usually generalist"], ["Reporting", "Prompt-level AI visibility + rankings", "Keyword rankings and traffic"], ["Content style", "Answer-first, built to be quoted", "Keyword-targeted"]],
     verdict: "If customers in your market are asking AI for recommendations, you need AI visibility work. Keep strong traditional SEO as the foundation.",
   },
   {

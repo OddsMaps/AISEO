@@ -13,7 +13,7 @@ export interface SiteRoute { path: string; title: string; description: string; l
 const D = "2026-12-08";
 export function allRoutes(): SiteRoute[] {
   return [
-    { path: "/", title: "ROAR homepage", description: "AI search visibility for dealerships, medspas and local businesses.", lastModified: D, group: "Core", priority: 1 },
+    { path: "/", title: "ROAR homepage", description: "AI search visibility for any business.", lastModified: D, group: "Core", priority: 1 },
     { path: "/free-ai-visibility-checker", title: "Free AI visibility checker", description: "Check whether ChatGPT and Google AI recommend your business.", lastModified: D, group: "Core", priority: 0.9 },
     { path: "/features", title: "Features", description: "Everything in the ROAR platform.", lastModified: D, group: "Product", priority: 0.8 },
     ...features.map((f) => ({ path: `/features/${f.slug}`, title: f.title, description: f.short, lastModified: D, group: "Product" as const, priority: 0.8 })),

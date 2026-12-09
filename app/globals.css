@@ -61,7 +61,8 @@
 }
 
 /* Ink band: a section that flips to the ink palette with orange light. (Class kept as .forest.) */
-.forest {
+.forest,
+.forest-nav {
   --primary: #f55200;
   --primary-text: #ff7a3d;
   --primary-hover: #ff6a1f;
@@ -83,6 +84,8 @@
   --e3: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 90px rgba(245, 82, 0, 0.16);
   color-scheme: dark;
   color: var(--text);
+}
+.forest {
   background:
     radial-gradient(900px 480px at 50% -10%, rgba(245, 82, 0, 0.28), transparent 62%),
     radial-gradient(700px 420px at 100% 110%, rgba(138, 46, 0, 0.35), transparent 60%),
@@ -723,7 +726,7 @@ select:focus-visible {
   translate: -50% 0;
   z-index: -1;
   pointer-events: none;
-  background: repeating-conic-gradient(from -90deg at 50% 100%, rgba(245, 82, 0, 0) 0deg 4.4deg, rgba(245, 82, 0, 0.26) 4.8deg, rgba(245, 82, 0, 0) 5.4deg);
+  background: repeating-conic-gradient(from -90deg at 50% 100%, rgba(245, 82, 0, 0) 0deg 4.4deg, rgba(245, 82, 0, 0.16) 4.8deg, rgba(245, 82, 0, 0) 5.4deg);
   -webkit-mask: radial-gradient(ellipse 50% 100% at 50% 100%, #000 10%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
   mask: radial-gradient(ellipse 50% 100% at 50% 100%, #000 10%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
   transform-origin: 50% 100%;
@@ -790,4 +793,235 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .js .hero-rays,
   .js .hero-horizon { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero planet + 3D orbit of engine logos                              */
+/* ------------------------------------------------------------------ */
+.planet-stage {
+  --P: clamp(820px, 120vw, 1900px);
+  --O: calc(var(--P) * 0.58);
+  --tilt: 74deg;
+  position: relative;
+  width: var(--P);
+  height: calc(var(--P) * 0.27);
+  margin-top: clamp(-110px, -6vw, -40px);
+  flex: none;
+  mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
+  pointer-events: none;
+  perspective: 1600px;
+  perspective-origin: 50% 10%;
+  transform-style: preserve-3d;
+}
+.planet-halo {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--P) * 0.02);
+  width: calc(var(--P) * 1.05);
+  height: calc(var(--P) * 0.36);
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(245, 82, 0, 0.5), rgba(245, 82, 0, 0.14) 58%, transparent 76%);
+  filter: blur(40px);
+}
+.planet {
+  position: absolute;
+  left: 0;
+  top: calc(var(--P) * 0.09);
+  width: var(--P);
+  height: var(--P);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f55200;
+  box-shadow:
+    0 0 0 1px rgba(255, 140, 80, 0.55),
+    0 -18px 70px rgba(245, 82, 0, 0.55),
+    0 -60px 180px rgba(245, 82, 0, 0.3);
+}
+.planet-art {
+  position: absolute;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  object-fit: cover;
+  animation: planet-spin 160s linear infinite;
+}
+.planet-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(60% 7% at 50% 0%, rgba(255, 236, 222, 0.9), transparent 100%),
+    radial-gradient(120% 30% at 50% 0%, rgba(255, 170, 110, 0.45), transparent 70%),
+    radial-gradient(80% 22% at 50% 0%, transparent 60%, rgba(138, 46, 0, 0.35) 100%);
+}
+/* embers drifting up off the planet's surface */
+.embers {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: calc(var(--P) * 0.04);
+  height: calc(var(--P) * 0.12);
+}
+.embers span {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: #ffb27f;
+  box-shadow: 0 0 8px 2px rgba(245, 82, 0, 0.6);
+  opacity: 0;
+  animation: ember-rise linear infinite;
+}
+@keyframes ember-rise {
+  0% { transform: translate(0, 40px); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(18px, calc(var(--P) * -0.16)); opacity: 0; }
+}
+/* light sweep gliding along the rim */
+.planet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255, 245, 235, 0.85) 8deg, transparent 22deg);
+  mask: radial-gradient(closest-side, transparent 97%, #000 99.4%);
+  animation: rim-sweep 9s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes rim-sweep {
+  0% { transform: rotate(-70deg); }
+  100% { transform: rotate(70deg); }
+}
+.planet-halo { animation: halo-breathe 7s ease-in-out infinite; }
+@keyframes halo-breathe {
+  50% { opacity: 0.7; transform: scale(1.04); }
+}
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--P) * 0.09);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.orbit-ring {
+  position: absolute;
+  left: calc(var(--O) / -2);
+  top: calc(var(--O) / -2);
+  width: var(--O);
+  height: var(--O);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt));
+  animation: orbit-spin 54s linear infinite;
+}
+.orbit-path {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 82, 0, 0.45);
+  box-shadow: 0 0 40px rgba(245, 82, 0, 0.25), inset 0 0 40px rgba(245, 82, 0, 0.15);
+}
+.orbit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--a)) translateX(calc(var(--O) / 2)) rotateZ(calc(var(--a) * -1));
+}
+.orbit-spin {
+  transform-style: preserve-3d;
+  animation: orbit-counter 54s linear infinite;
+}
+.orbit-face {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px 11px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+  background: linear-gradient(180deg, #ffffff, #f8f6f2);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 30px rgba(26, 26, 26, 0.16),
+    0 0 0 1px rgba(26, 26, 26, 0.05);
+  transform: translate(-50%, -50%) rotateX(calc(var(--tilt) * -1));
+  backface-visibility: hidden;
+}
+.orbit-face .text-ink { color: #1a1a1a; }
+@keyframes orbit-spin {
+  from { transform: rotateX(var(--tilt)) rotateZ(0deg); }
+  to { transform: rotateX(var(--tilt)) rotateZ(360deg); }
+}
+@keyframes orbit-counter {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(-360deg); }
+}
+@keyframes planet-spin {
+  to { transform: rotate(360deg); }
+}
+.js .planet-stage {
+  animation: planet-rise 1600ms var(--ease-standard) 350ms both;
+}
+@keyframes planet-rise {
+  from { opacity: 0; transform: translateY(120px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 767px) {
+  .planet-stage { --O: calc(var(--P) * 0.34); --tilt: 68deg; height: calc(var(--P) * 0.3); }
+  .orbit-face { font-size: 12px; padding: 6px 11px 6px 8px; gap: 6px; }
+  .orbit-face img, .orbit-face svg { width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-art, .orbit-ring, .orbit-spin, .js .planet-stage, .planet::after, .planet-halo, .orbit-face { animation: none !important; }
+  .embers { display: none; }
+}
+
+/* Home hero: a dark stage so the planet can glow */
+.hero-dark {
+  background:
+    radial-gradient(1100px 520px at 50% -12%, rgba(245, 82, 0, 0.22), transparent 62%),
+    radial-gradient(1400px 700px at 50% 108%, rgba(245, 82, 0, 0.28), transparent 60%),
+    #141212;
+}
+.hero-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%);
+}
+.hero-dark .aurora { opacity: 0.35; }
+.hero-dark .hero-rays { opacity: 0.55; }
+.hero-dark .planet-stage { mask-image: none; }
+.planet { mask-image: linear-gradient(180deg, #000 5%, transparent 15%); }
+.hero-dark + .forest { background: radial-gradient(900px 300px at 50% 0%, rgba(245, 82, 0, 0.12), transparent 70%), #141212; }
+/* fade each logo as it swings behind the planet */
+.orbit-face {
+  animation: face-depth 54s linear infinite;
+  animation-delay: calc(var(--p) * -54s);
+}
+@keyframes face-depth {
+  0%, 100% { opacity: 0.9; filter: none; }
+  25% { opacity: 1; filter: none; }
+  50% { opacity: 0.9; filter: none; }
+  62% { opacity: 0.35; filter: blur(1px); }
+  70%, 80% { opacity: 0; filter: blur(2px); }
+  88% { opacity: 0.35; filter: blur(1px); }
+}
+
+.planet-fade {
+  position: absolute;
+  inset: auto -10% 0;
+  height: 38%;
+  background: linear-gradient(180deg, transparent, #141212 92%);
 }

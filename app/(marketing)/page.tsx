@@ -22,7 +22,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Get Recommended by ChatGPT & AI Search",
   absoluteTitle: `AI Search Visibility: Get Recommended by ChatGPT | ${siteConfig.name}`,
-  description: "See what ChatGPT, Gemini and Google AI say about your business, then get recommended. Free AI visibility review for dealerships, medspas and dentists.",
+  description: "See what ChatGPT, Gemini and Google AI say about your business, then get recommended. Free AI visibility review for any business, from dealerships to medspas.",
   path: "/",
 });
 
@@ -33,7 +33,7 @@ export default function HomePage() {
         data={graph(
           organization(),
           website(),
-          service({ name: `${siteConfig.name} AI Search Visibility`, description: siteConfig.definition, path: "/", audience: "Car dealerships, medical spas, plastic surgery and dental practices" }),
+          service({ name: `${siteConfig.name} AI Search Visibility`, description: siteConfig.definition, path: "/", audience: "Businesses of every size and industry" }),
           faqPage(homeFaqs),
         )}
       />

@@ -69,12 +69,12 @@ export const testimonials = [
 export const engagements = [
   {
     title: "Single Location",
-    body: "For independent practices and rooftops that want to own their local AI answers.",
+    body: "For single-location businesses that want to own their local AI answers.",
     items: ["Full AI visibility audit", "Custom prompt strategy", "Monthly AI-ready content", "Reviews & citations program", "Monthly reporting"],
   },
   {
     title: "Multi-Location & Groups",
-    body: "For dealer groups and multi-site practices that need visibility at every location.",
+    body: "For multi-location brands that need visibility in every market.",
     items: ["Everything in Single Location", "Per-location tracking", "Group-level dashboard", "Competitor alerts by market", "Dedicated strategist"],
     featured: true,
   },

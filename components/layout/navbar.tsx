@@ -20,6 +20,8 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pathname = usePathname();
   const { open } = useFunnel();
+  // The home hero is a dark stage: keep the bar in ink tones until the visitor scrolls.
+  const onDark = pathname === "/" && !scrolled;
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -43,6 +45,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
   return (
     <header
       className={cn(
+        onDark && "forest-nav",
         "fixed inset-x-0 top-0 z-50 transition-[height,background-color,box-shadow,border-color] duration-300 ease-standard",
         scrolled ? "h-16 border-b border-border bg-bg/80 shadow-e1 backdrop-blur-xl" : "h-[72px] border-b border-transparent bg-transparent",
       )}

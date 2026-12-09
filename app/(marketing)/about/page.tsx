@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About ROAR: The AI Search Visibility Company",
-  description: "ROAR helps dealerships, medspas and local businesses get recommended by ChatGPT, Gemini, Perplexity and Google AI. Meet the team and our mission.",
+  description: "ROAR helps businesses of every kind get recommended by ChatGPT, Gemini, Perplexity and Google AI. Meet the team and our mission.",
   path: "/about",
 });
 

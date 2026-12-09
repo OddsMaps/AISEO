@@ -9,7 +9,7 @@ import { ResultsGrid } from "./results-grid";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Visibility Case Studies and Client Results",
-  description: "See how dealerships, medspas and dental practices got recommended by ChatGPT and Google AI. Case studies with real numbers. Book your free review.",
+  description: "See how businesses got recommended by ChatGPT and Google AI. Case studies with real numbers. Book your free review.",
   path: "/results",
 });
 

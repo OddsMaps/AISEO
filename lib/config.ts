@@ -9,7 +9,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com",
   /** Use this exact sentence everywhere (entity consistency for AI engines). */
   definition:
-    "ROAR is an AI search visibility platform that helps dealerships, medspas and local businesses get recommended by ChatGPT, Gemini, Perplexity and Google AI.",
+    "ROAR is an AI search visibility platform that helps any business get recommended by ChatGPT, Gemini, Perplexity, Claude and Google AI.",
   tagline: "Get recommended when customers ask AI.",
   foundingDate: "2026", // TODO
   contact: {

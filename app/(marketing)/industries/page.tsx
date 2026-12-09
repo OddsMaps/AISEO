@@ -10,8 +10,8 @@ import { graph, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Search Visibility by Industry: Auto, Medspa, Dental",
-  description: "Industry-specific AI visibility for car dealerships, dealer groups, medspas, plastic surgeons, dentists and home services. Get your free AI visibility review.",
+  title: "AI Search Visibility for Every Industry",
+  description: "AI visibility for every kind of business, with deep playbooks for dealerships, medspas, dental and home services. Get your free AI visibility review.",
   path: "/industries",
 });
 

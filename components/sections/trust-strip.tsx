@@ -3,10 +3,10 @@ import { clientLogos, trustStats } from "@/lib/content/home";
 
 export function TrustStrip() {
   return (
-    <section aria-labelledby="trust-title" className="border-y border-border bg-surface py-14">
+    <section aria-labelledby="trust-title" className="forest py-14">
       <div className="container-site">
         <h2 id="trust-title" className="mb-8 text-center font-sans text-sm font-medium text-muted">
-          Trusted by forward-thinking dealerships and practices
+          Trusted by forward-thinking businesses
         </h2>
         {/* TODO: replace text wordmarks with real client logos */}
         <div className="marquee overflow-hidden">
