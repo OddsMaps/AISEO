@@ -4,7 +4,7 @@ import { PauseOffscreen } from "@/components/motion/pause-offscreen";
 
 export function TrustStrip() {
   return (
-    <section aria-labelledby="trust-title" className="forest py-14">
+    <section aria-labelledby="trust-title" className="forest fade-bottom py-14">
       <PauseOffscreen />
       <div className="container-site">
         <h2 id="trust-title" className="mb-8 text-center font-sans text-sm font-medium text-muted">

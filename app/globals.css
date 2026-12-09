@@ -22,6 +22,8 @@
   --border: #ebebe4;
   --surface: #f8f6f2;
   --bg: #ffffff;
+  --light-bg: var(--bg);
+  --light-surface: var(--surface);
   --card: #ffffff;
   --on-primary: #ffffff;
 
@@ -1249,3 +1251,73 @@ select:focus-visible {
 [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
 .spotlight { inset: auto; left: 0; top: 0; width: 1040px; height: 1040px; margin: -520px 0 0 -520px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 10%, transparent), transparent) !important; transform: translate3d(var(--mx, 50vw), var(--my, 30vh), 0); will-change: transform; }
 .hero-dark .spotlight { background: radial-gradient(closest-side, rgba(245, 82, 0, 0.16), transparent) !important; }
+
+/* ------------------------------------------------------------------ */
+/* Section transitions: light bands melt into dark ones (no hard edge) */
+/* ------------------------------------------------------------------ */
+.fade-top, .fade-bottom { position: relative; isolation: isolate; --fade-h: clamp(160px, 20vw, 300px); }
+.fade-top { --fade-c: var(--light-bg); padding-top: calc(var(--fade-h) * 0.85) !important; }
+.fade-bottom { --fade-c2: var(--light-bg); padding-bottom: calc(var(--fade-h) * 0.85) !important; }
+.fade-from-surface { --fade-c: var(--light-surface); }
+.fade-to-surface { --fade-c2: var(--light-surface); }
+.fade-top::before, .fade-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--fade-h);
+  z-index: -1;
+  pointer-events: none;
+}
+/* eased (non-linear) ramp so there is no visible band */
+.fade-top::before {
+  top: 0;
+  background:
+    radial-gradient(60% 55% at 50% 72%, rgba(245, 82, 0, 0.18), transparent 70%),
+    linear-gradient(180deg,
+      var(--fade-c) 0%,
+      color-mix(in srgb, var(--fade-c) 92%, transparent) 12%,
+      color-mix(in srgb, var(--fade-c) 74%, transparent) 26%,
+      color-mix(in srgb, var(--fade-c) 50%, transparent) 42%,
+      color-mix(in srgb, var(--fade-c) 27%, transparent) 60%,
+      color-mix(in srgb, var(--fade-c) 10%, transparent) 78%,
+      transparent 100%);
+}
+.fade-bottom::after {
+  bottom: 0;
+  background:
+    radial-gradient(60% 55% at 50% 28%, rgba(245, 82, 0, 0.14), transparent 70%),
+    linear-gradient(0deg,
+      var(--fade-c2) 0%,
+      color-mix(in srgb, var(--fade-c2) 92%, transparent) 12%,
+      color-mix(in srgb, var(--fade-c2) 74%, transparent) 26%,
+      color-mix(in srgb, var(--fade-c2) 50%, transparent) 42%,
+      color-mix(in srgb, var(--fade-c2) 27%, transparent) 60%,
+      color-mix(in srgb, var(--fade-c2) 10%, transparent) 78%,
+      transparent 100%);
+}
+/* scroll-linked: the dark band's glow blooms as it rises into view */
+@supports (animation-timeline: view()) {
+  .fade-top > .band-bloom {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--fade-h) * 0.55);
+    width: min(1100px, 90vw);
+    height: 2px;
+    translate: -50% 0;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(255, 140, 80, 0.9), transparent);
+    box-shadow: 0 0 60px 12px rgba(245, 82, 0, 0.35);
+    animation: band-bloom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  @keyframes band-bloom {
+    from { opacity: 0; transform: scaleX(0.2); }
+    to { opacity: 0.55; transform: scaleX(1); }
+  }
+}
+/* keep decorative layers beneath the feathered edge */
+.fade-top > .aurora, .fade-bottom > .aurora { z-index: -2; }
+.fade-top::before, .fade-bottom::after { z-index: -1; }
+.fade-top.noise::after { -webkit-mask: linear-gradient(180deg, transparent, #000 var(--fade-h)); mask: linear-gradient(180deg, transparent, #000 var(--fade-h)); }
