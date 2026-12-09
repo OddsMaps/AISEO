@@ -51,7 +51,7 @@ export function Hero() {
 
         {/* TODO: replace placeholder numbers with real client data before launch */}
         <p style={d(1100)} className="intro mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted">
-          <span className="inline-flex text-yellow" aria-label="5 out of 5 stars">
+          <span className="inline-flex text-green" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }, (_, i) => (
               <Star key={i} className="size-4 fill-current" aria-hidden />
             ))}

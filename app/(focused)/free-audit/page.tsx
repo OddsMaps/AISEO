@@ -48,7 +48,7 @@ export default function FreeAuditPage() {
       <section className="section bg-surface">
         <div className="container-site grid max-w-5xl gap-10 lg:grid-cols-2">
           <figure className="rounded-[24px] border border-border bg-card p-8 shadow-e2" data-reveal>
-            <div className="flex text-yellow">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}</div>
+            <div className="flex text-green">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}</div>
             <blockquote className="mt-3 font-display text-2xl text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
             <figcaption className="mt-5 flex items-center gap-3 text-sm"><span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary"><UserRound className="size-5" /></span><span><span className="block font-semibold text-ink">{t.name}</span><span className="text-muted">{t.role}, {t.business}</span></span></figcaption>
           </figure>

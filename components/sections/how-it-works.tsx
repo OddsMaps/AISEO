@@ -5,7 +5,7 @@ import { Search, Map, Wrench, TrendingUp } from "lucide-react";
 import { howItWorks } from "@/lib/content/home";
 
 const ICONS = [Search, Map, Wrench, TrendingUp];
-const COLORS = ["var(--primary)", "var(--violet)", "var(--accent-yellow)", "var(--accent-green)"];
+const COLORS = ["var(--primary)", "var(--accent-green)", "var(--ink)", "var(--primary)"];
 
 /** Timeline whose connecting line draws itself on scroll; each icon pops when the line reaches it. */
 export function HowItWorksTimeline() {
@@ -15,7 +15,7 @@ export function HowItWorksTimeline() {
   return (
     <ol ref={ref} className="relative mx-auto max-w-3xl">
       <div aria-hidden className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
-      <motion.div aria-hidden style={{ scaleY: progress }} className="absolute bottom-6 left-[27px] top-6 w-0.5 origin-top bg-[image:linear-gradient(180deg,#1a73e8,#8e44ef,#fbbc04,#34a853)] md:left-1/2 md:-translate-x-1/2" />
+      <motion.div aria-hidden style={{ scaleY: progress }} className="absolute bottom-6 left-[27px] top-6 w-0.5 origin-top bg-[image:linear-gradient(180deg,#248232,#2ba84a,#7fd492,#2ba84a)] md:left-1/2 md:-translate-x-1/2" />
       {howItWorks.map((s, i) => (
         <Step key={s.title} i={i} title={s.title} body={s.body} progress={progress} />
       ))}

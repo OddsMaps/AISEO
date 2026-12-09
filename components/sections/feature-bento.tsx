@@ -42,7 +42,7 @@ function Visual({ slug }: { slug: string }) {
       );
     case "reviews-citations":
       return (
-        <div className="mt-6 flex items-center gap-1 text-yellow">
+        <div className="mt-6 flex items-center gap-1 text-green">
           {Array.from({ length: 5 }, (_, i) => (
             <svg key={i} viewBox="0 0 24 24" className="bento-anim size-6 fill-current" style={{ animation: `float-y 1.6s ease-in-out ${i * 0.12}s infinite` }} aria-hidden>
               <path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" />
@@ -79,7 +79,7 @@ export function FeatureBento() {
           {features.map((f, i) => {
             const big = i === 0 || i === 5;
             return (
-              <li key={f.slug} className={cn(big && "md:col-span-2")} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
+              <li key={f.slug} className={cn(i === 0 && "md:col-span-2", i === 5 && "md:col-span-3")} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
                 <TiltCard className={cn("bento-card h-full rounded-[20px] border border-border bg-card p-6 shadow-e1", i === 0 && "gradient-border")}>
                   <Link href={`/features/${f.slug}`} className="relative flex h-full flex-col">
                     <span className="grid size-10 place-items-center rounded-[10px] bg-primary-soft text-primary">

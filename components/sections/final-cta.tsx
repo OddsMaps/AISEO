@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/config";
 
 export function FinalCTA() {
   return (
-    <section className="noise relative isolate overflow-hidden py-24 md:py-32" aria-labelledby="final-cta-title">
+    <section className="forest noise relative isolate overflow-hidden py-24 md:py-32" aria-labelledby="final-cta-title">
       <Aurora />
       <div className="container-site flex flex-col items-center text-center" data-reveal>
         <h2 id="final-cta-title" className="h2 max-w-3xl">

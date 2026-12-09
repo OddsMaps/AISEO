@@ -11,7 +11,7 @@ async function CopyrightYear() {
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto border-t border-transparent bg-surface" data-footer>
+    <footer className="forest relative mt-auto border-t border-transparent" data-footer>
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-[image:var(--gradient)] opacity-60" />
       <div className="container-site grid gap-12 py-16 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
         <div className="space-y-5">

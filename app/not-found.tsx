@@ -18,7 +18,7 @@ export default function NotFound() {
             <circle cx="60" cy="60" r="34" fill="none" stroke="var(--primary)" strokeWidth="10" opacity=".9" />
             <line x1="85" y1="85" x2="110" y2="110" stroke="var(--primary)" strokeWidth="10" strokeLinecap="round" />
             <text x="60" y="70" textAnchor="middle" fontSize="28" fontWeight="700" fill="var(--ink)">?</text>
-            <circle cx="150" cy="40" r="10" fill="#ea4335" /><circle cx="172" cy="62" r="7" fill="#fbbc04" /><circle cx="150" cy="84" r="9" fill="#34a853" />
+            <circle cx="150" cy="40" r="10" fill="#2d3a3a" /><circle cx="172" cy="62" r="7" fill="#7fd492" /><circle cx="150" cy="84" r="9" fill="#2ba84a" />
           </svg>
           <p className="eyebrow mb-3">404</p>
           <h1 className="h2 max-w-2xl">This page isn&apos;t showing up in AI either 😅</h1>

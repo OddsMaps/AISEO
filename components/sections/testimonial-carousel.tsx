@@ -39,7 +39,7 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${items.length}`}
           >
-            <div className="flex text-yellow" aria-label={`${t.rating} out of 5 stars`}>
+            <div className="flex text-green" aria-label={`${t.rating} out of 5 stars`}>
               {Array.from({ length: t.rating }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}
             </div>
             <blockquote className="mt-4 font-display text-xl font-medium leading-snug text-ink sm:text-2xl">&ldquo;{t.quote}&rdquo;</blockquote>

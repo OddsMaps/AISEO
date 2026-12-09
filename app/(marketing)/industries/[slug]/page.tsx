@@ -84,7 +84,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               ))}
             </div>
             <figure className="rounded-[20px] border border-border bg-card p-6 shadow-e2">
-              <div className="flex text-yellow">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}</div>
+              <div className="flex text-green">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}</div>
               <blockquote className="mt-3 font-display text-xl text-ink">&ldquo;{ind.testimonial.quote}&rdquo;</blockquote>
               <figcaption className="mt-4 flex items-center gap-3 text-sm">
                 <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary"><UserRound className="size-5" /></span>

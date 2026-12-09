@@ -5,8 +5,8 @@ import type { Engine } from "@/lib/config";
 const MAP: Record<Engine, { Icon: typeof Bot; color: string }> = {
   ChatGPT: { Icon: MessageSquare, color: "var(--accent-green)" },
   Gemini: { Icon: Sparkles, color: "var(--primary)" },
-  Perplexity: { Icon: Compass, color: "#0f9d9a" },
-  Claude: { Icon: Bot, color: "#d97757" },
+  Perplexity: { Icon: Compass, color: "var(--accent-green-text)" },
+  Claude: { Icon: Bot, color: "var(--accent-red)" },
   Copilot: { Icon: Layers, color: "var(--violet)" },
   "AI Overviews": { Icon: Search, color: "var(--accent-red)" },
 };

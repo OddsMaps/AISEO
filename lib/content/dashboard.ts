@@ -3,8 +3,8 @@ export const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
 export const shareOfVoice = [
   { name: "You", color: "var(--primary)", data: [12, 14, 19, 24, 29, 35, 38, 44] },
   { name: "Competitor A", color: "var(--accent-red)", data: [31, 30, 30, 28, 27, 25, 24, 23] },
-  { name: "Competitor B", color: "var(--accent-yellow)", data: [22, 23, 21, 22, 20, 19, 19, 18] },
-  { name: "Competitor C", color: "var(--accent-green)", data: [15, 14, 15, 13, 14, 12, 12, 11] },
+  { name: "Competitor B", color: "var(--muted)", data: [22, 23, 21, 22, 20, 19, 19, 18] },
+  { name: "Competitor C", color: "var(--accent-yellow)", data: [15, 14, 15, 13, 14, 12, 12, 11] },
 ];
 export const promptRows = [
   { prompt: "best Botox near me", ranks: [1, 2, 1, 3, null, 2], trend: 3 },

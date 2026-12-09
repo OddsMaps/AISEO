@@ -4,7 +4,7 @@ import { SectionHeader } from "./section-header";
 
 export function ShowcaseSection() {
   return (
-    <section className="section overflow-hidden" aria-labelledby="showcase-title">
+    <section className="forest section overflow-hidden" aria-labelledby="showcase-title">
       <div className="mx-auto w-full max-w-[1320px] px-6">
         <SectionHeader id="showcase-title" eyebrow="The platform" title={<>See exactly where AI <span className="text-gradient">recommends you</span></>} subtitle="One dashboard for your AI visibility: share of voice against competitors, every buyer prompt by engine, and the sources AI trusts." />
         <ProductShowcase />

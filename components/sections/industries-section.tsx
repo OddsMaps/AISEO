@@ -5,7 +5,7 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { SectionHeader } from "./section-header";
 
 const ICONS = [Car, Sparkles, Smile];
-const TINTS = ["from-[#1a73e8]/15", "from-[#8e44ef]/15", "from-[#34a853]/15"];
+const TINTS = ["from-[#248232]/15", "from-[#2ba84a]/15", "from-[#2ba84a]/15"];
 
 export function IndustriesSection() {
   return (

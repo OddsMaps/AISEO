@@ -138,7 +138,7 @@ function MegaMenu({ title, items, onPick }: { title: string; items: readonly Nav
             <div aria-hidden className="absolute inset-x-4 top-4 space-y-2">
               {[72, 48, 86].map((w, i) => (
                 <div key={i} className="h-2 rounded-full bg-card">
-                  <div className="h-full rounded-full" style={{ width: `${w}%`, background: ["#1a73e8", "#fbbc04", "#34a853"][i] }} />
+                  <div className="h-full rounded-full" style={{ width: `${w}%`, background: ["#248232", "#7fd492", "#2ba84a"][i] }} />
                 </div>
               ))}
             </div>
