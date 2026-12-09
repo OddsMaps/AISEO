@@ -7,7 +7,7 @@ import { EngineGlyph } from "./engine-glyph";
  * Pure CSS (no JS), server-rendered, decorative.
  */
 // Deterministic ember layout (server and client render the same markup).
-const EMBERS = Array.from({ length: 22 }, (_, i) => ({
+const EMBERS = Array.from({ length: 14 }, (_, i) => ({
   x: (i * 37 + 11) % 100,
   d: 6 + ((i * 7) % 9),
   delay: -((i * 1.7) % 12),

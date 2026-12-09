@@ -5,6 +5,7 @@ import { Spotlight } from "@/components/motion/spotlight";
 import { HeroScanner } from "@/components/hero/hero-scanner";
 import { HeroPlanet } from "@/components/hero/hero-planet";
 import { engines } from "@/lib/config";
+import { PauseOffscreen } from "@/components/motion/pause-offscreen";
 
 const d = (ms: number) => ({ "--d": ms }) as React.CSSProperties;
 const LINE1 = "Is AI recommending your business,".split(" ");
@@ -14,6 +15,7 @@ export function Hero() {
   return (
     <section className="hero hero-dark forest relative isolate flex min-h-[100svh] flex-col items-center overflow-hidden pt-32 md:pt-40" aria-labelledby="hero-title">
       <Aurora />
+      <PauseOffscreen />
       <Spotlight />
       <div aria-hidden className="hero-beam" />
       <div aria-hidden className="hero-rays" />
@@ -32,19 +34,19 @@ export function Hero() {
 
         <h1 id="hero-title" className="h1 max-w-4xl">
           {LINE1.map((w, i) => (
-            <span key={i} className="intro inline-block" style={d(120 + i * 70)}>
+            <span key={i} className="intro inline-block" style={d(60 + i * 45)}>
               {w}&nbsp;
             </span>
           ))}
-          <span className="intro inline-block" style={d(120 + LINE1.length * 70)}>
+          <span className="intro inline-block" style={d(60 + LINE1.length * 45)}>
             <span className="text-gradient text-gradient-shimmer">or your competitor?</span>
           </span>
         </h1>
-        <p className="intro prose-width mt-6 text-lg text-text sm:text-xl" style={d(750)}>
+        <p className="intro prose-width mt-6 text-lg text-text sm:text-xl" style={d(380)}>
           Your customers stopped scrolling Google. They&apos;re asking ChatGPT, Gemini and Perplexity who to trust. See exactly what AI says about you, free, in 30 seconds.
         </p>
 
-        <div className="intro-pop mt-10 flex w-full justify-center" style={d(900)}>
+        <div className="intro-pop mt-10 flex w-full justify-center" style={d(480)}>
           <HeroScanner source="hero" showEngines={false} />
         </div>
 

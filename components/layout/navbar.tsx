@@ -26,14 +26,35 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
   const onDark = pathname === "/" && overHero;
 
   useEffect(() => {
+    // Scroll state via observers: no layout reads inside the scroll handler.
+    let raf = 0;
     const on = () => {
-      setScrolled(window.scrollY > 24);
-      const hero = document.querySelector(".hero-dark + .forest") ?? document.querySelector(".hero-dark");
-      setOverHero(!!hero && hero.getBoundingClientRect().bottom > 90);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setScrolled(window.scrollY > 24));
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    const dark = Array.from(document.querySelectorAll(".hero-dark, .hero-dark + .forest"));
+    const seen = new Set<Element>();
+    let io: IntersectionObserver | undefined;
+    if (dark.length) {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) seen.add(e.target);
+            else seen.delete(e.target);
+          }
+          setOverHero(seen.size > 0);
+        },
+        { rootMargin: "-90px 0px 0px 0px" },
+      );
+      dark.forEach((el) => io!.observe(el));
+    } else raf = requestAnimationFrame(() => setOverHero(false));
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+      io?.disconnect();
+    };
   }, [pathname]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close menus after navigation
   useEffect(() => setOpenMenu(null), [pathname]);

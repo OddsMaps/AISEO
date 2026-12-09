@@ -228,7 +228,7 @@ select:focus-visible {
     color: transparent;
   }
   .text-gradient-shimmer {
-    animation: shimmer 8s linear infinite;
+    animation: shimmer 12s linear infinite;
   }
   .section {
     padding-block: 64px;
@@ -333,13 +333,13 @@ select:focus-visible {
    start state only applies once JS has added .js to <html>. */
 .js [data-reveal]:not([data-revealed]) {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(16px);
 }
 [data-reveal] {
   transition:
-    opacity 500ms var(--ease-standard),
-    transform 500ms var(--ease-standard);
-  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+    opacity 450ms var(--ease-standard),
+    transform 450ms var(--ease-standard);
+  transition-delay: calc(var(--reveal-i, 0) * 45ms);
 }
 
 /* Material ripple */
@@ -579,7 +579,7 @@ select:focus-visible {
 /* ---------------- Wow layer ---------------- */
 /* Cinematic hero intro: words rise out of a blur, staggered. Only with JS. */
 .js .intro {
-  animation: intro-rise 900ms var(--ease-standard) both;
+  animation: intro-rise 650ms var(--ease-standard) both;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 @keyframes intro-rise {
@@ -595,7 +595,7 @@ select:focus-visible {
   }
 }
 .js .intro-pop {
-  animation: intro-pop 900ms var(--ease-emphasized) both;
+  animation: intro-pop 650ms var(--ease-emphasized) both;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 @keyframes intro-pop {
@@ -657,7 +657,7 @@ select:focus-visible {
   position: absolute;
   border-radius: inherit;
   background: conic-gradient(from var(--angle, 0deg), #f55200, #f55200, #4d4848, #cccac7, #f55200, #f55200);
-  animation: spin-angle 5s linear infinite;
+  animation: spin-angle 8s linear infinite;
   pointer-events: none;
   /* ring only: punch out the middle */
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -669,12 +669,8 @@ select:focus-visible {
   padding: 1.5px;
   opacity: 0.7;
 }
-.search-halo::after {
-  inset: -10px;
-  padding: 10px;
-  opacity: 0.22;
-  filter: blur(14px);
-}
+.search-halo::after { display: none; }
+.search-halo { box-shadow: 0 0 0 1px rgba(245, 82, 0, 0.08), 0 0 36px -6px rgba(245, 82, 0, 0.35), var(--e2); }
 
 /* Floating hero cards */
 .float-a { animation: float-y 6s ease-in-out infinite; }
@@ -844,7 +840,6 @@ select:focus-visible {
   width: 130%;
   height: 130%;
   object-fit: cover;
-  animation: planet-spin 160s linear infinite;
 }
 .planet-shade {
   position: absolute;
@@ -965,7 +960,7 @@ select:focus-visible {
   to { transform: rotate(360deg); }
 }
 .js .planet-stage {
-  animation: planet-rise 1600ms var(--ease-standard) 350ms both;
+  animation: planet-rise 1100ms var(--ease-standard) 150ms both;
 }
 @keyframes planet-rise {
   from { opacity: 0; transform: translateY(120px); }
@@ -1008,15 +1003,16 @@ select:focus-visible {
 /* fade each logo as it swings behind the planet */
 .orbit-face {
   animation: face-depth 54s linear infinite;
+  will-change: opacity;
   animation-delay: calc(var(--p) * -54s);
 }
 @keyframes face-depth {
-  0%, 100% { opacity: 0.9; filter: none; }
-  25% { opacity: 1; filter: none; }
-  50% { opacity: 0.9; filter: none; }
-  62% { opacity: 0.35; filter: blur(1px); }
-  70%, 80% { opacity: 0; filter: blur(2px); }
-  88% { opacity: 0.35; filter: blur(1px); }
+  0%, 100% { opacity: 0.9; }
+  25% { opacity: 1; }
+  50% { opacity: 0.9; }
+  62% { opacity: 0.35; }
+  70%, 80% { opacity: 0; }
+  88% { opacity: 0.35; }
 }
 
 .planet-fade {
@@ -1043,8 +1039,8 @@ select:focus-visible {
   max-width: 1240px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 66%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.7);
-  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     0 1px 2px rgba(26, 26, 26, 0.04),
@@ -1267,3 +1263,9 @@ select:focus-visible {
   .glyph::after, .glyph svg * { animation: none !important; }
   .g-line, .g-draw { stroke-dashoffset: 0; }
 }
+
+/* Performance: promote continuously animated layers, pause what's offscreen */
+.hero-rays, .planet-halo, .orbit-ring, .orbit-spin, .embers span, .aurora span, .silk-drift { will-change: transform; }
+[data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
+.spotlight { inset: auto; left: 0; top: 0; width: 1040px; height: 1040px; margin: -520px 0 0 -520px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 10%, transparent), transparent) !important; transform: translate3d(var(--mx, 50vw), var(--my, 30vh), 0); will-change: transform; }
+.hero-dark .spotlight { background: radial-gradient(closest-side, rgba(245, 82, 0, 0.16), transparent) !important; }
