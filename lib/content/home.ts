@@ -10,7 +10,7 @@ export const trustStats = [
 ];
 
 // TODO: replace with real client logos (SVG). Text wordmarks for now.
-export const clientLogos = ["Northgate Motors", "Lumière Medspa", "Bayview Dental", "Summit Auto Group", "Aura Aesthetics", "Crestline Toyota", "Pearl Smile Co.", "Velvet Skin Bar"];
+export const clientLogos = ["Northgate Motors", "Lumière Medspa", "Harbor & Vine Bistro", "Summit Auto Group", "Aura Aesthetics", "Crestline Toyota", "Keller Law Group", "Velvet Skin Bar"];
 
 export const shiftStats = [
   // TODO: cite real sources with links before launch

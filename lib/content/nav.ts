@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  BarChart3, Building2, Car, FileText, Gauge, Heart, Home, LineChart, MapPin,
-  PenLine, Search, Smile, Sparkles, Star, BookOpen, Trophy,
+  BarChart3, Building2, Car, FileText, Gauge, LineChart, MapPin,
+  PenLine, Search, Sparkles, Star, BookOpen, Trophy,
 } from "lucide-react";
 
 export interface NavItem {
@@ -21,12 +21,10 @@ export const productNav: NavItem[] = [
 ];
 
 export const industryNav: NavItem[] = [
-  { title: "Car Dealerships", href: "/industries/dealerships", description: "Get recommended for lease deals and inventory.", icon: Car },
-  { title: "Dealer Groups", href: "/industries/dealer-groups", description: "Visibility across every rooftop.", icon: Building2 },
-  { title: "Medspas", href: "/industries/medspas", description: "Win \"best Botox near me\".", icon: Sparkles },
-  { title: "Plastic Surgery", href: "/industries/plastic-surgery", description: "Be the surgeon AI trusts.", icon: Heart },
-  { title: "Dental", href: "/industries/dental", description: "Fill chairs from AI search.", icon: Smile },
-  { title: "Home Services", href: "/industries/home-services", description: "Show up when homeowners ask AI.", icon: Home },
+  { title: "Any business", href: "/industries", description: "Restaurants, law firms, SaaS, clinics and more.", icon: Building2 },
+  { title: "Local businesses", href: "/features/local-ai-rankings", description: "Win the \"near me\" prompts in your city.", icon: MapPin },
+  { title: "Car dealerships", href: "/industries/dealerships", description: "Example: winning \"best lease deals\" prompts.", icon: Car },
+  { title: "Medspas", href: "/industries/medspas", description: "Example: winning \"best Botox near me\".", icon: Sparkles },
 ];
 
 export const resourceNav: NavItem[] = [
