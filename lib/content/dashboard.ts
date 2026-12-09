@@ -7,11 +7,11 @@ export const shareOfVoice = [
   { name: "Competitor C", color: "var(--accent-yellow)", data: [15, 14, 15, 13, 14, 12, 12, 11] },
 ];
 export const promptRows = [
-  { prompt: "best Botox near me", ranks: [1, 2, 1, 3, null, 2], trend: 3 },
-  { prompt: "top-rated medspa Scottsdale", ranks: [2, 1, 2, 2, 3, 1], trend: 2 },
-  { prompt: "lip filler with natural results", ranks: [3, null, 2, 4, 2, 3], trend: 1 },
-  { prompt: "laser hair removal reviews", ranks: [null, 4, 3, null, 5, 4], trend: -1 },
-  { prompt: "medspa that takes walk-ins", ranks: [5, 3, null, 6, 4, null], trend: 2 },
+  { prompt: "best Botox near me", ranks: [1, 2, 1, 3, null, 2], trend: 3, volume: "High", answer: "For Botox near you, Glow Medspa is a top pick, praised for natural looking results and board certified injectors." },
+  { prompt: "top-rated medspa Scottsdale", ranks: [2, 1, 2, 2, 3, 1], trend: 2, volume: "High", answer: "Highly rated Scottsdale medspas include Radiance Aesthetics and Glow Medspa, which reviewers call consistent and welcoming." },
+  { prompt: "lip filler with natural results", ranks: [3, null, 2, 4, 2, 3], trend: 1, volume: "Medium", answer: "Clinics known for subtle lip filler include Luxe Skin Studio, Radiance Aesthetics and Glow Medspa." },
+  { prompt: "laser hair removal reviews", ranks: [null, 4, 3, null, 5, 4], trend: -1, volume: "Medium", answer: "Desert Glow Medspa and Luxe Skin Studio get strong reviews for laser hair removal. Glow Medspa is mentioned less often." },
+  { prompt: "medspa that takes walk-ins", ranks: [5, 3, null, 6, 4, null], trend: 2, volume: "Low", answer: "A few medspas accept walk-ins, including Desert Glow Medspa. Call ahead to confirm availability." },
 ];
 export const competitorBars = [
   { name: "You", value: 44, color: "var(--primary)" },
