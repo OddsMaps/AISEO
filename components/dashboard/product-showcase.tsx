@@ -11,7 +11,6 @@ import { LineChart, Sparkline } from "./charts";
 const TABS = ["Visibility", "Prompts", "Competitors", "Citations"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_ICON = { Visibility: LineIcon, Prompts: MessageSquareText, Competitors: Users, Citations: Link2 } as const;
-const TAB_BADGE: Partial<Record<Tab, string>> = { Prompts: "60", Citations: "4" };
 const CYCLE_MS = 6000;
 
 export function ProductShowcase() {
@@ -85,7 +84,6 @@ export function ProductShowcase() {
                   )}
                   <Icon className={cn("relative size-4 transition-colors", on ? "text-primary" : "text-muted group-hover:text-ink")} aria-hidden />
                   <span className="relative">{t}</span>
-                  {TAB_BADGE[t] && <span className={cn("relative rounded-full px-1.5 text-[10.5px] font-semibold tabular", on ? "bg-primary text-white" : "bg-white/10 text-muted")}>{TAB_BADGE[t]}</span>}
                   {t === "Prompts" && !seenPrompts && !on && <span className="dash-ping absolute right-1 top-1 size-2 rounded-full bg-primary" aria-hidden />}
                 </button>
               );
