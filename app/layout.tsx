@@ -21,14 +21,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#040f0f" },
-  ],
+  themeColor: "#fcfffc",
 };
 
-// Runs before paint: marks JS available (enables reveal start states) and applies the saved/system theme.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}try{if(!sessionStorage.getItem('aiseo-landing'))sessionStorage.setItem('aiseo-landing',location.pathname)}catch(e){}})()`;
+// Runs before paint: marks JS available (enables reveal start states) and applies dark mode only if the visitor chose it (light is the default).
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark')d.classList.add('dark')}catch(e){}try{if(!sessionStorage.getItem('aiseo-landing'))sessionStorage.setItem('aiseo-landing',location.pathname)}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
