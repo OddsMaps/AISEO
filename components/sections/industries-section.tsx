@@ -12,7 +12,7 @@ const ANY = ["Restaurants", "Law firms", "Home services", "SaaS", "Clinics", "Re
 export function IndustriesSection() {
   const examples = industriesHome.slice(0, 2);
   return (
-    <section className="section bg-surface" aria-labelledby="industries-title">
+    <section className="section" aria-labelledby="industries-title">
       <div className="container-site">
         <SectionHeader
           id="industries-title"

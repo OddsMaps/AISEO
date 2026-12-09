@@ -23,7 +23,7 @@ export function FAQList({ faqs }: { faqs: FAQ[] }) {
 
 export function FAQSection({ faqs, title = "Frequently asked questions" }: { faqs: FAQ[]; title?: string }) {
   return (
-    <section className="section bg-surface" aria-labelledby="faq-title">
+    <section className="section" aria-labelledby="faq-title">
       <div className="container-site max-w-3xl">
         <SectionHeader id="faq-title" eyebrow="FAQ" title={title} />
         <div data-reveal>

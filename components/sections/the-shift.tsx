@@ -20,7 +20,7 @@ export function TheShift() {
                 <dt className="w-20 shrink-0 font-display text-2xl font-bold text-primary tabular">{s.value}</dt>
                 <dd className="text-text">
                   {s.label}
-                  <span className="mt-0.5 block text-xs text-muted">Source: {s.source}</span>
+                  {!s.source.startsWith("TODO") && <span className="mt-0.5 block text-xs text-muted">Source: {s.source}</span>}
                 </dd>
               </div>
             ))}

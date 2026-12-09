@@ -37,11 +37,13 @@ export default function HomePage() {
           faqPage(homeFaqs),
         )}
       />
-      <Hero />
-      <TrustStrip />
+      <div className="stage">
+        <Hero />
+        <TrustStrip />
+      </div>
       <TheShift />
       <CostSection />
-      <div className="panel-wrap bg-surface">
+      <div className="panel-wrap">
         <ShowcaseSection />
       </div>
       <HowSection />
@@ -51,7 +53,7 @@ export default function HomePage() {
       <EngagementSection />
       <ComparisonSection />
       <FAQSection faqs={homeFaqs} />
-      <div className="panel-wrap bg-surface">
+      <div className="panel-wrap">
         <FinalCTA />
       </div>
       <ExitIntent />

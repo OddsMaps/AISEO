@@ -37,7 +37,7 @@ export function MockChat({ script, yourName = "Your business" }: { script: ChatS
         clearInterval(t);
         setTimeout(() => setPhase("a"), 400);
       }
-    }, 38);
+    }, 22);
     return () => clearInterval(t);
   }, [inView, reduce, script.question.length]);
 
@@ -51,7 +51,7 @@ export function MockChat({ script, yourName = "Your business" }: { script: ChatS
         clearInterval(t);
         setTimeout(() => setPhase("done"), 500);
       }
-    }, 650);
+    }, 450);
     return () => clearInterval(t);
   }, [phase, script.picks.length]);
 
@@ -59,9 +59,7 @@ export function MockChat({ script, yourName = "Your business" }: { script: ChatS
   return (
     <div ref={ref} className="overflow-hidden rounded-[24px] border border-border bg-card shadow-e3">
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-        <span className="size-2.5 rounded-full bg-red/70" />
-        <span className="size-2.5 rounded-full bg-yellow/70" />
-        <span className="size-2.5 rounded-full bg-green/70" />
+        <span className="bx-dots" aria-hidden><i /><i /><i /></span>
         <span className="ml-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted">
           <EngineGlyph engine="ChatGPT" /> AI assistant
         </span>
@@ -71,6 +69,14 @@ export function MockChat({ script, yourName = "Your business" }: { script: ChatS
           {script.question.slice(0, q)}
           {phase === "q" && <span className="caret ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-on-primary" />}
         </p>
+        {!showAnswer && (
+          <div aria-hidden className="max-w-[92%] space-y-2.5 pt-1">
+            <span className="flex items-center gap-1.5 text-xs text-muted"><span className="bx-live" /> Thinking</span>
+            {[92, 78, 85, 60].map((w, i) => (
+              <span key={i} className="skel block h-3 rounded-full" style={{ width: `${w}%` }} />
+            ))}
+          </div>
+        )}
         {showAnswer && (
           <div className="max-w-[92%] space-y-3 text-[15px] text-text">
             <p>{script.answerIntro}</p>

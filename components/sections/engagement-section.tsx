@@ -19,7 +19,7 @@ function OnboardingBadge() {
 
 export function EngagementSection() {
   return (
-    <section className="section bg-surface" aria-labelledby="plans-title">
+    <section className="section" aria-labelledby="plans-title">
       <div className="container-site">
         <SectionHeader id="plans-title" eyebrow="Built around your business" title={<>Every plan is <span className="text-gradient">custom-built</span></>} subtitle="Every plan is custom-built after your free AI visibility review. No cookie-cutter packages." />
         <OnboardingBadge />

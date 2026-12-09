@@ -4,7 +4,7 @@ import { HowItWorksTimeline } from "./how-it-works";
 
 export function HowSection() {
   return (
-    <section className="section bg-surface" aria-labelledby="how-title" id="how-it-works">
+    <section className="section" aria-labelledby="how-title" id="how-it-works">
       <div className="container-site">
         <SectionHeader id="how-title" eyebrow="How it works" title={<>From invisible to <span className="text-gradient">recommended</span> in four steps</>} subtitle="A simple, proven process. You see exactly what we do and what it changes." />
         <HowItWorksTimeline />
