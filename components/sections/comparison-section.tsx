@@ -13,7 +13,7 @@ export function ComparisonSection() {
   return (
     <section className="section" aria-labelledby="compare-title">
       <div className="container-site max-w-4xl">
-        <SectionHeader id="compare-title" eyebrow="Why AISEO" title={<>{siteConfig.name} vs a <span className="text-gradient">typical SEO agency</span></>} subtitle="Traditional SEO still matters. But it wasn't built for a world where AI picks the winners." />
+        <SectionHeader id="compare-title" eyebrow="Why ROAR" title={<>{siteConfig.name} vs a <span className="text-gradient">typical SEO agency</span></>} subtitle="Traditional SEO still matters. But it wasn't built for a world where AI picks the winners." />
         <div className="overflow-x-auto rounded-[20px] border border-border bg-card shadow-e2" data-reveal>
           <table className="w-full min-w-[520px] text-[15px]">
             <caption className="sr-only">Comparison of {siteConfig.name} and a traditional SEO agency</caption>

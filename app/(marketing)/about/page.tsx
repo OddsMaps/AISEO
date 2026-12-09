@@ -10,8 +10,8 @@ import { graph, organization, person, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About AISEO: The AI Search Visibility Company",
-  description: "AISEO helps dealerships, medspas and local businesses get recommended by ChatGPT, Gemini, Perplexity and Google AI. Meet the team and our mission.",
+  title: "About ROAR: The AI Search Visibility Company",
+  description: "ROAR helps dealerships, medspas and local businesses get recommended by ChatGPT, Gemini, Perplexity and Google AI. Meet the team and our mission.",
   path: "/about",
 });
 

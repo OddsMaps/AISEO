@@ -1,4 +1,5 @@
 "use client";
+import { BrandStamp } from "@/components/layout/logo";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ export function AuthSplit({ mode }: { mode: "login" | "signup" }) {
   return (
     <div className="container-site grid min-h-[calc(100svh-8rem)] items-center gap-10 pb-16 lg:grid-cols-2">
       <div className="mx-auto w-full max-w-md">
+        <BrandStamp size={52} className="mb-6" />
         <h1 className="font-display text-4xl font-bold text-ink">{login ? "Welcome back" : "Create your account"}</h1>
         <p className="mt-2 text-text">{login ? "Log in to your AI visibility dashboard." : "Clients get dashboard access after onboarding."}</p>
         <form className="mt-8 space-y-4" onSubmit={(e) => { e.preventDefault(); setMsg("Dashboard login isn't connected yet. This is a UI preview."); }}>

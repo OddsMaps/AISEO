@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = getAuthor((await params).slug);
   if (!a) return {};
-  return pageMetadata({ title: `${a.name}, ${a.role}`, description: `${a.name} is ${a.role} at AISEO. Read their guides on AI search visibility for dealerships, medspas and local businesses.`, path: `/authors/${a.slug}` });
+  return pageMetadata({ title: `${a.name}, ${a.role}`, description: `${a.name} is ${a.role} at ROAR. Read their guides on AI search visibility for dealerships, medspas and local businesses.`, path: `/authors/${a.slug}` });
 }
 
 export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({ title: "AI Search Glossary: GEO
 export default function GlossaryPage() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "DefinedTermSet", name: "AISEO AI Search Glossary", hasDefinedTerm: glossary.map((t) => definedTerm(t.term, t.definition, `/glossary/${t.slug}`)) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "DefinedTermSet", name: "ROAR AI Search Glossary", hasDefinedTerm: glossary.map((t) => definedTerm(t.term, t.definition, `/glossary/${t.slug}`)) }} />
       <PageHero crumbs={[{ name: "Glossary", path: "/glossary" }]} eyebrow="Glossary" title="AI search glossary" answer="Plain-English definitions of the terms you'll hear in AI search and generative engine optimization." />
       <section className="section pt-0">
         <dl className="container-site grid max-w-4xl gap-4 sm:grid-cols-2">

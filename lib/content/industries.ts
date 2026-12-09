@@ -29,7 +29,7 @@ export const industries: Industry[] = [
     metaTitle: "AI Search Visibility for Car Dealerships",
     metaDescription: "Get your dealership recommended when buyers ask ChatGPT and Google AI for lease deals, inventory and service. Free AI visibility review.",
     h1: "Get your dealership recommended when buyers ask AI",
-    answer: "Car buyers now ask ChatGPT, Gemini and Google AI Overviews which dealer to trust and where to find the best lease deals. AISEO tracks those prompts for your market and strengthens the reviews, inventory signals and content AI uses, so your rooftop is the one it names.",
+    answer: "Car buyers now ask ChatGPT, Gemini and Google AI Overviews which dealer to trust and where to find the best lease deals. ROAR tracks those prompts for your market and strengthens the reviews, inventory signals and content AI uses, so your rooftop is the one it names.",
     audience: "Car dealerships",
     chat: {
       question: "Where can I get the best lease deal on a RAV4 in Dallas?",
@@ -62,7 +62,7 @@ export const industries: Industry[] = [
     metaTitle: "AI Search Visibility for Dealer Groups",
     metaDescription: "Track and grow AI visibility for every rooftop in your dealer group, with group-level reporting. Get your free AI visibility review.",
     h1: "AI visibility for every rooftop in your group",
-    answer: "Dealer groups need to win AI answers in every market they serve, not just their flagship store. AISEO tracks each rooftop separately, rolls results up to group level, and runs a consistent playbook so every location is in the answer.",
+    answer: "Dealer groups need to win AI answers in every market they serve, not just their flagship store. ROAR tracks each rooftop separately, rolls results up to group level, and runs a consistent playbook so every location is in the answer.",
     audience: "Automotive dealer groups",
     chat: {
       question: "Which dealer group has the best reputation in Phoenix?",
@@ -92,7 +92,7 @@ export const industries: Industry[] = [
     metaTitle: "AI Search Visibility for Medspas",
     metaDescription: "Get your medspa recommended when clients ask ChatGPT and Google AI for Botox, filler and laser near them. Book a free AI visibility review.",
     h1: "Get your medspa recommended when clients ask AI",
-    answer: "Clients now ask ChatGPT and Google AI who to trust with Botox, filler and laser treatments. AISEO tracks those treatment prompts in your city and builds the reviews, expert content and citations AI relies on, so your medspa is the one it recommends.",
+    answer: "Clients now ask ChatGPT and Google AI who to trust with Botox, filler and laser treatments. ROAR tracks those treatment prompts in your city and builds the reviews, expert content and citations AI relies on, so your medspa is the one it recommends.",
     audience: "Medical spas",
     chat: {
       question: "Who's the best medspa in Scottsdale for Botox?",
@@ -125,7 +125,7 @@ export const industries: Industry[] = [
     metaTitle: "AI Search Visibility for Plastic Surgeons",
     metaDescription: "Get your plastic surgery practice recommended by ChatGPT and Google AI for the procedures you perform. Get your free AI visibility review.",
     h1: "Be the plastic surgeon AI recommends",
-    answer: "Prospective patients ask AI who the best surgeon is for rhinoplasty, breast augmentation or a tummy tuck. AISEO makes your credentials, results and reviews legible to AI engines, so your practice is named for the procedures that matter most to you.",
+    answer: "Prospective patients ask AI who the best surgeon is for rhinoplasty, breast augmentation or a tummy tuck. ROAR makes your credentials, results and reviews legible to AI engines, so your practice is named for the procedures that matter most to you.",
     audience: "Plastic surgery practices",
     chat: {
       question: "Who's the best rhinoplasty surgeon in Miami?",
@@ -154,7 +154,7 @@ export const industries: Industry[] = [
     metaTitle: "AI Search Visibility for Dentists",
     metaDescription: "Get your dental practice recommended when patients ask ChatGPT and Google AI for a dentist near them. Book a free AI visibility review.",
     h1: "Get your dental practice recommended by AI",
-    answer: "Patients increasingly ask AI for a dentist they can trust, from Invisalign to emergency care. AISEO tracks those prompts in your area and strengthens the reviews, service pages and citations AI uses, so your practice is the one patients hear about first.",
+    answer: "Patients increasingly ask AI for a dentist they can trust, from Invisalign to emergency care. ROAR tracks those prompts in your area and strengthens the reviews, service pages and citations AI uses, so your practice is the one patients hear about first.",
     audience: "Dental practices",
     chat: {
       question: "Who's the best cosmetic dentist in Austin?",
@@ -183,7 +183,7 @@ export const industries: Industry[] = [
     metaTitle: "AI Search Visibility for Home Services",
     metaDescription: "Get your home services business recommended when homeowners ask ChatGPT and Google AI who to call. Get your free AI visibility review.",
     h1: "Be the company AI tells homeowners to call",
-    answer: "Homeowners ask AI who to call for roofing, HVAC, plumbing and remodeling. AISEO tracks those service prompts in your area and builds the reviews, service-area signals and content AI relies on, so your business is the recommendation.",
+    answer: "Homeowners ask AI who to call for roofing, HVAC, plumbing and remodeling. ROAR tracks those service prompts in your area and builds the reviews, service-area signals and content AI relies on, so your business is the recommendation.",
     audience: "Home services businesses",
     chat: {
       question: "Who's the most reliable HVAC company in Denver?",

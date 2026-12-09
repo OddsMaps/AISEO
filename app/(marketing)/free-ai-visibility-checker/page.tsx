@@ -27,7 +27,7 @@ const faqs: FAQ[] = [
 export default function CheckerPage() {
   return (
     <>
-      <JsonLd data={graph(softwareApp({ name: "AISEO Free AI Visibility Checker", description: "Free tool that checks whether ChatGPT, Gemini, Perplexity and Google AI recommend your business.", path, free: true }), faqPage(faqs))} />
+      <JsonLd data={graph(softwareApp({ name: "ROAR Free AI Visibility Checker", description: "Free tool that checks whether ChatGPT, Gemini, Perplexity and Google AI recommend your business.", path, free: true }), faqPage(faqs))} />
       <PageHero crumbs={[{ name: "Free AI Visibility Checker", path }]} eyebrow="Free tool" title={<>Free AI visibility checker</>} answer="Find out in 30 seconds whether ChatGPT, Gemini, Perplexity and Google AI recommend your business, how you score, and which competitors they name instead. Free, no credit card.">
         <HeroScanner source="checker" />
       </PageHero>

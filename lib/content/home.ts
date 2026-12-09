@@ -16,7 +16,7 @@ export const shiftStats = [
   // TODO: cite real sources with links before launch
   { value: "1 in 3", label: "consumers now use AI assistants to research local services", source: "TODO: source" },
   { value: "60%+", label: "of Google searches show an AI-generated answer for some query types", source: "TODO: source" },
-  { value: "3", label: "businesses is all an AI answer usually names. Everyone else is invisible", source: "AISEO research, 2026" },
+  { value: "3", label: "businesses is all an AI answer usually names. Everyone else is invisible", source: "ROAR research, 2026" },
 ];
 
 export const howItWorks = [

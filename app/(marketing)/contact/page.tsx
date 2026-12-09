@@ -9,8 +9,8 @@ import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact AISEO",
-  description: "Questions about AI search visibility for your business or agency? Contact the AISEO team, or book a free strategy call directly.",
+  title: "Contact ROAR",
+  description: "Questions about AI search visibility for your business or agency? Contact the ROAR team, or book a free strategy call directly.",
   path: "/contact",
 });
 

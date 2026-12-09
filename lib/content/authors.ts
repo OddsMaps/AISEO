@@ -6,7 +6,7 @@ export const authors: Author[] = [
     slug: "founder",
     name: "Founder Name",
     role: "Co-founder & CEO",
-    bio: "Placeholder bio. Add the founder's real background here: prior business exit, years in dealership and medspa marketing, and what led to starting AISEO.",
+    bio: "Placeholder bio. Add the founder's real background here: prior business exit, years in dealership and medspa marketing, and what led to starting ROAR.",
     credentials: ["TODO: prior exit", "TODO: years in automotive & aesthetics marketing"],
     sameAs: [],
   },

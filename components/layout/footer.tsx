@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { footerNav, legalNav } from "@/lib/content/nav";
 import { siteConfig } from "@/lib/config";
-import { Logo } from "./logo";
+import { BrandStamp, Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
 async function CopyrightYear() {
@@ -11,11 +11,17 @@ async function CopyrightYear() {
 
 export function Footer() {
   return (
-    <footer className="forest relative mt-auto border-t border-transparent" data-footer>
+    <footer className="forest relative mt-auto overflow-hidden border-t border-transparent" data-footer>
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-[image:var(--gradient)] opacity-60" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-24 right-[-4rem] hidden opacity-[0.06] lg:block">
+        <BrandStamp size={420} />
+      </div>
       <div className="container-site grid gap-12 py-16 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
         <div className="space-y-5">
-          <Logo />
+          <div className="flex items-center gap-3">
+            <BrandStamp size={44} />
+            <Logo height={24} />
+          </div>
           <p className="max-w-xs text-sm leading-relaxed text-muted">{siteConfig.definition}</p>
           <div>
             <p className="mb-2 text-sm font-medium text-ink">AI search tips, monthly</p>

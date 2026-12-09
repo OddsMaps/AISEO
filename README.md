@@ -1,6 +1,6 @@
-# AISEO marketing site
+# ROAR marketing site
 
-Conversion-focused marketing site for AISEO, an AI search visibility platform for dealerships, medspas, dental and local businesses. Every CTA opens one funnel that ends in a booked strategy call. There are no prices anywhere on the site, by design.
+Conversion-focused marketing site for ROAR, an AI search visibility platform for dealerships, medspas, dental and local businesses. Every CTA opens one funnel that ends in a booked strategy call. There are no prices anywhere on the site, by design.
 
 **Stack:** Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript, Tailwind CSS 4, Motion (Framer Motion), Lucide, Radix Dialog, Zod. Charts are hand-built SVG (Recharts was dropped to keep the JS bundle small).
 
@@ -110,3 +110,9 @@ The site is half the job. AI engines recommend businesses that the rest of the w
 - Mobile with 4x CPU throttling: LCP under 1s on homepage, industry and feature pages, CLS 0.
 - `prefers-reduced-motion` disables all intro, float, marquee and reveal animations.
 - Full funnel tested end to end (scan, 8 steps, booking, `/booked`).
+
+## Brand assets
+
+- `public/brand/roar-wordmark.svg`: header wordmark (transparent, #F55200). Use `<Logo />`.
+- `public/brand/roar-mark.svg`: brand stamp (the R with the roaring cat). Use `<BrandStamp />`. Also the favicon (`app/icon.svg`), Apple icon and the watermark on share images.
+- `lib/brand-assets.ts`: the same SVGs as data URIs for generated images. Regenerate it if the SVGs change.

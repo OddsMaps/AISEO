@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "White-Label AI Visibility for Agencies",
-  description: "Sell AI search visibility under your brand. White-label dashboard, reports and fulfillment handled by AISEO. Apply to become an agency partner.",
+  description: "Sell AI search visibility under your brand. White-label dashboard, reports and fulfillment handled by ROAR. Apply to become an agency partner.",
   path: "/agencies",
 });
 
@@ -26,7 +26,7 @@ const STEPS = ["Apply and meet your partner manager", "Get demo access and sales
 export default function AgenciesPage() {
   return (
     <>
-      <JsonLd data={graph(service({ name: "White-label AI visibility for agencies", description: "AISEO's Agency Partner program lets agencies sell AI search visibility under their own brand.", path: "/agencies", audience: "Marketing agencies" }), faqPage(agencyFaqs))} />
+      <JsonLd data={graph(service({ name: "White-label AI visibility for agencies", description: "ROAR's Agency Partner program lets agencies sell AI search visibility under their own brand.", path: "/agencies", audience: "Marketing agencies" }), faqPage(agencyFaqs))} />
       <PageHero crumbs={[{ name: "Agencies", path: "/agencies" }]} eyebrow="Agency Partner program" title={<>Sell AI visibility <span className="text-gradient">under your brand</span></>} answer="Your clients are asking about ChatGPT and AI search. Offer them a proven AI visibility service with your logo on it, while our team handles the fulfillment." />
       <section className="section pt-0" aria-labelledby="how-agency">
         <div className="container-site">

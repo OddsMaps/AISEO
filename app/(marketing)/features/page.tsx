@@ -13,7 +13,7 @@ import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Visibility Platform Features: Track, Compete, Win",
-  description: "Track your brand across 6 AI engines, see who AI recommends instead, and publish content AI quotes. Explore AISEO features and book a free review.",
+  description: "Track your brand across 6 AI engines, see who AI recommends instead, and publish content AI quotes. Explore ROAR features and book a free review.",
   path: "/features",
 });
 
@@ -25,7 +25,7 @@ export default function FeaturesPage() {
         crumbs={[{ name: "Features", path: "/features" }]}
         eyebrow="Product"
         title={<>Everything you need to <span className="text-gradient">get recommended by AI</span></>}
-        answer="AISEO tracks how six AI engines talk about your business, shows you who they recommend instead, and fixes the content, reviews and citations they rely on, with plain-English reporting every month."
+        answer="ROAR tracks how six AI engines talk about your business, shows you who they recommend instead, and fixes the content, reviews and citations they rely on, with plain-English reporting every month."
       />
       <section className="section pt-0">
         <ul className="container-site grid gap-5 md:grid-cols-2 lg:grid-cols-3">
