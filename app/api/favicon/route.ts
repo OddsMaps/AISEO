@@ -116,28 +116,45 @@ async function declared(host: string): Promise<Hit | null> {
   return null;
 }
 
-async function firstOf(tasks: (() => Promise<Hit | null>)[]) {
-  for (const t of tasks) {
-    const hit = await t();
-    if (hit) return hit;
-  }
-  return null;
+/**
+ * Run every source at once and return the best one that succeeds, without
+ * waiting on slower, lower ranked sources once a higher ranked one is in.
+ * Google answers in ~100ms for almost every live site, so most requests
+ * finish as soon as Google does.
+ */
+function best(tasks: (() => Promise<Hit | null>)[]): Promise<Hit | null> {
+  return new Promise((resolve) => {
+    const results: (Hit | null | undefined)[] = tasks.map(() => undefined);
+    const settle = () => {
+      for (const r of results) {
+        if (r === undefined) return; // a higher ranked source is still running
+        if (r) return resolve(r);
+      }
+      resolve(null);
+    };
+    tasks.forEach((t, i) =>
+      t()
+        .catch(() => null)
+        .then((r) => {
+          results[i] = r;
+          settle();
+        }),
+    );
+  });
 }
 
 async function find(domain: string): Promise<Hit | null> {
-  const hosts = [domain, `www.${domain}`];
-  // Fast path: both aggregators in parallel, prefer Google.
-  const [g, d] = await Promise.all([google(domain), ddg(domain)]);
-  if (g) return g;
-  if (d) return d;
-  return firstOf([
-    () => google(hosts[1]),
-    () => declared(hosts[0]),
-    () => declared(hosts[1]),
-    () => grab(`https://${hosts[0]}/favicon.ico`),
-    () => grab(`https://${hosts[1]}/favicon.ico`),
-    () => grab(`https://${hosts[0]}/apple-touch-icon.png`),
-    () => grab(`https://icon.horse/icon/${domain}?fallback=none`),
+  const www = `www.${domain}`;
+  const fast = await best([() => google(domain), () => ddg(domain)]);
+  if (fast) return fast;
+  return best([
+    () => declared(domain),
+    () => declared(www),
+    () => grab(`https://${domain}/favicon.ico`),
+    () => grab(`https://${www}/favicon.ico`),
+    () => google(www),
+    () => grab(`https://${domain}/apple-touch-icon.png`),
+    () => grab(`https://icon.horse/icon/${domain}`),
   ]);
 }
 

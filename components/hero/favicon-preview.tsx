@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { preconnect } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Globe } from "lucide-react";
 import { monogram, resolveFavicon } from "@/lib/scan/favicon";
@@ -10,6 +11,9 @@ type State = { kind: "idle" } | { kind: "loading" } | { kind: "img"; src: string
 /** Live favicon: globe → skeleton → favicon (Google, then DDG) → monogram. */
 export function FaviconPreview({ domain, size = 28, className }: { domain: string | null; size?: number; className?: string }) {
   const [state, setState] = useState<State>({ kind: "idle" });
+  // Open the connection to Google's icon CDN before anyone types.
+  preconnect("https://www.google.com");
+  preconnect("https://t0.gstatic.com");
 
   useEffect(() => {
     let alive = true;

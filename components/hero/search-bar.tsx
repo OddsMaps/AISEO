@@ -64,14 +64,18 @@ export function SearchBar({
   const [shakeKey, setShakeKey] = useState(0);
   const placeholder = useTypewriter(focused || value.length > 0);
 
-  // Debounced normalize + validate → drives the live favicon.
+  // Debounced normalize + validate → drives the live favicon. A paste (a big
+  // jump in length) skips the debounce so the icon shows instantly.
+  const lastLen = useRef(value.length);
   useEffect(() => {
+    const jump = Math.abs(value.length - lastLen.current) > 3;
+    lastLen.current = value.length;
     const t = setTimeout(() => {
       const d = normalizeDomain(value);
       const ok = isValidDomain(d);
       setDomain(ok ? d : null);
       if (ok) setError(false);
-    }, 350);
+    }, jump ? 0 : 200);
     return () => clearTimeout(t);
   }, [value]);
 

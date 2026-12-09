@@ -35,20 +35,30 @@ function load(src: string, minWidth: number): Promise<boolean> {
 }
 
 /**
- * Our own /api/favicon proxy does the heavy lifting (aggregators, the site's
- * link tags, /favicon.ico, www variants). If it is unreachable, fall back to
- * the aggregators directly. Resolves null only when nothing real exists, and
- * the caller shows a lettermark.
+ * Race the direct Google icon (served from Google's CDN, usually instant)
+ * against our own /api/favicon proxy, which covers every site Google misses
+ * (aggregators, the site's link tags, /favicon.ico, www variants). Whichever
+ * real icon arrives first wins. Resolves null only when nothing real exists,
+ * and the caller shows a lettermark.
  */
 export function resolveFavicon(domain: string): Promise<string | null> {
   const hit = cache.get(domain);
   if (hit) return hit;
-  const p = (async () => {
-    const own = `/api/favicon?d=${encodeURIComponent(domain)}`;
-    if (await load(own, 0)) return own;
-    for (const src of faviconSources(domain)) if (await load(src, 16)) return src;
-    return null;
-  })();
+  const own = `/api/favicon?d=${encodeURIComponent(domain)}`;
+  const [direct, ddg] = faviconSources(domain);
+  const p = new Promise<string | null>((resolve) => {
+    let pending = 2;
+    const fail = () => {
+      if (--pending === 0) load(ddg, 16).then((ok) => resolve(ok ? ddg : null));
+    };
+    load(direct, 16).then((ok) => (ok ? resolve(direct) : fail()));
+    load(own, 0).then((ok) => (ok ? resolve(own) : fail()));
+  });
   cache.set(domain, p);
   return p;
+}
+
+/** Warm the cache before the debounce fires, so the icon is ready on time. */
+export function prefetchFavicon(domain: string) {
+  void resolveFavicon(domain);
 }
