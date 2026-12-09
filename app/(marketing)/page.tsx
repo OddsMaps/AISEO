@@ -41,7 +41,9 @@ export default function HomePage() {
       <TrustStrip />
       <TheShift />
       <CostSection />
-      <ShowcaseSection />
+      <div className="panel-wrap bg-surface">
+        <ShowcaseSection />
+      </div>
       <HowSection />
       <FeatureBento />
       <IndustriesSection />
@@ -49,7 +51,9 @@ export default function HomePage() {
       <EngagementSection />
       <ComparisonSection />
       <FAQSection faqs={homeFaqs} />
-      <FinalCTA />
+      <div className="panel-wrap bg-surface">
+        <FinalCTA />
+      </div>
       <ExitIntent />
     </>
   );
