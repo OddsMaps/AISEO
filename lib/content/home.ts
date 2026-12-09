@@ -50,19 +50,20 @@ export const industriesHome = [
 export const featuredCase = {
   // TODO: real case study
   client: "Multi-location medspa group, Arizona",
+  curve: [22, 26, 35, 47, 60, 71],
   before: 22,
   after: 71,
   metrics: [
-    { value: "+223%", label: "AI visibility score" },
-    { value: "19", label: "new prompts where they're recommended" },
-    { value: "+41%", label: "booked consultations" },
+    { to: 223, prefix: "+", suffix: "%", label: "AI visibility score", spark: [8, 10, 14, 22, 31, 40] },
+    { to: 19, prefix: "", suffix: "", label: "new prompts where they're recommended", spark: [1, 3, 6, 10, 15, 19] },
+    { to: 41, prefix: "+", suffix: "%", label: "booked consultations", spark: [10, 12, 15, 19, 24, 30] },
   ],
 };
 
 export const testimonials = [
   // TODO: replace with real, attributed testimonials
-  { name: "Placeholder Name", role: "General Manager", business: "Example Motors", rating: 5, quote: "Customers started telling us ChatGPT sent them. Within a few months we were the dealer it named first for lease deals in our city." },
   { name: "Placeholder Name", role: "Owner", business: "Example Medspa", rating: 5, quote: "We had no idea AI was recommending the spa down the street. Now we're in the answer, and the report shows exactly why." },
+  { name: "Placeholder Name", role: "General Manager", business: "Example Motors", rating: 5, quote: "Customers started telling us ChatGPT sent them. Within a few months we were the dealer it named first for lease deals in our city." },
   { name: "Placeholder Name", role: "Marketing Director", business: "Example Dental Group", rating: 5, quote: "The monthly report is the first marketing report our partners actually read. Clear, specific, and tied to real prompts." },
 ];
 

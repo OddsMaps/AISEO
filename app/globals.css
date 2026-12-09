@@ -1399,3 +1399,13 @@ footer.forest { border-radius: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0 0
 .dash-tabs:not(.forest *) { background: rgba(26,26,26,.03); }
 .dash-tab:not(.forest *):hover:not([aria-selected="true"]) { background: rgba(26,26,26,.04); }
 .dash-pill:not(.forest *) { background: #fff; }
+
+/* Results */
+.climb-halo { fill: rgba(245, 82, 0, 0.18); transform-box: fill-box; transform-origin: center; animation: climb-halo 2.4s ease-out infinite; }
+@keyframes climb-halo { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+.metric-bar { background: linear-gradient(180deg, #f55200, rgba(245, 82, 0, 0.35)); transform-origin: bottom; transition: transform .7s var(--ease-emphasized) calc(var(--i) * 70ms + 300ms); }
+.metric-bar:not(:last-child) { opacity: .45; }
+.js [data-reveal]:not([data-revealed]) .metric-bar { transform: scaleY(0); }
+.climb-engine { transition: opacity .5s calc(var(--i) * 90ms + 900ms), transform .5s var(--ease-emphasized) calc(var(--i) * 90ms + 900ms); }
+.js [data-reveal]:not([data-revealed]) .climb-engine { opacity: 0; transform: translateY(6px); }
+@media (prefers-reduced-motion: reduce) { .climb-halo { animation: none; } }

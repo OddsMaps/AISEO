@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Star, UserRound } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface T { name: string; role: string; business: string; rating: number; quote: string }
@@ -24,7 +24,7 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
   const t = items[i];
   return (
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="relative" aria-roledescription="carousel" aria-label="Client testimonials">
-      <div className="relative min-h-[260px] overflow-hidden rounded-[20px] border border-border bg-card p-6 shadow-e2 sm:p-8">
+      <div className="relative min-h-[250px]">
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           <motion.figure
             key={i}
@@ -39,29 +39,32 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${items.length}`}
           >
-            <div className="flex text-green" aria-label={`${t.rating} out of 5 stars`}>
+            <div className="flex gap-0.5 text-primary" aria-label={`${t.rating} out of 5 stars`}>
               {Array.from({ length: t.rating }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}
             </div>
-            <blockquote className="mt-4 font-display text-xl font-medium leading-snug text-ink sm:text-2xl">&ldquo;{t.quote}&rdquo;</blockquote>
-            <figcaption className="mt-6 flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-primary-soft text-primary"><UserRound className="size-5" /></span>
+            <blockquote className="mt-4 font-display text-[22px] font-medium leading-snug tracking-tight text-ink sm:text-[26px]">&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption className="mt-7 flex items-center gap-3">
+              <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-[#ff7a33] to-[#8a2e00] text-sm font-semibold text-white ring-1 ring-white/20">
+                {t.business.split(" ").filter((w) => w !== "Example").map((w) => w[0]).join("").slice(0, 2) || t.business[0]}
+              </span>
               <span>
-                <span className="block font-semibold text-ink">{t.name}</span>
-                <span className="text-sm text-muted">{t.role}, {t.business}</span>
+                {!t.name.startsWith("Placeholder") && <span className="block font-semibold text-ink">{t.name}</span>}
+                <span className="block font-semibold text-ink">{t.role}</span>
+                <span className="text-sm text-muted">{t.business}</span>
               </span>
             </figcaption>
           </motion.figure>
         </AnimatePresence>
       </div>
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
         <div className="flex gap-1.5">
           {items.map((_, k) => (
-            <button key={k} type="button" onClick={() => go(k)} aria-label={`Show testimonial ${k + 1}`} aria-current={k === i} className={cn("h-2 rounded-full transition-all", k === i ? "w-6 bg-primary" : "w-2 bg-border hover:bg-muted")} />
+            <button key={k} type="button" onClick={() => go(k)} aria-label={`Show testimonial ${k + 1}`} aria-current={k === i} className={cn("h-2 rounded-full transition-all", k === i ? "w-6 bg-primary" : "w-2 bg-white/20 hover:bg-white/40")} />
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => go(i - 1)} aria-label="Previous testimonial" className="grid size-10 place-items-center rounded-full border border-border bg-card text-ink hover:shadow-e2"><ChevronLeft className="size-5" /></button>
-          <button type="button" onClick={() => go(i + 1)} aria-label="Next testimonial" className="grid size-10 place-items-center rounded-full border border-border bg-card text-ink hover:shadow-e2"><ChevronRight className="size-5" /></button>
+          <button type="button" onClick={() => go(i - 1)} aria-label="Previous testimonial" className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary/20"><ChevronLeft className="size-5" /></button>
+          <button type="button" onClick={() => go(i + 1)} aria-label="Next testimonial" className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary/20"><ChevronRight className="size-5" /></button>
         </div>
       </div>
       {/* All quotes in the HTML for crawlers and no-JS */}
