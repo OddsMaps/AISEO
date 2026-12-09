@@ -102,3 +102,12 @@ export function person(p: { name: string; jobTitle: string; path?: string; image
 export function graph(...nodes: Thing[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
+
+export function itemList(name: string, items: { name: string; path: string; description?: string }[]): Thing {
+  return {
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: url(it.path), name: it.name, ...(it.description ? { description: it.description } : {}) })),
+  };
+}
