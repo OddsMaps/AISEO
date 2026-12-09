@@ -66,7 +66,7 @@ export function ExitIntent() {
               <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ type: "spring", stiffness: 400, damping: 30 }} className="fixed left-1/2 top-1/2 z-[71] w-[min(480px,92vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[24px] bg-card p-8 shadow-e3 outline-none">
                 <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-[image:var(--gradient)]" />
                 <Dialog.Close className="absolute right-4 top-4 rounded-full p-2 text-muted hover:bg-surface hover:text-ink" aria-label="Close"><X className="size-5" /></Dialog.Close>
-                <Dialog.Title className="font-display text-2xl font-semibold text-ink">Before you go — get your free AI visibility snapshot</Dialog.Title>
+                <Dialog.Title className="font-display text-2xl font-semibold text-ink">Before you go, get your free AI visibility snapshot</Dialog.Title>
                 <p id="exit-desc" className="mt-2 text-text">We&apos;ll email you a quick look at how AI engines describe your business. No call required.</p>
                 {done ? (
                   <p className="mt-6 flex items-center gap-2 rounded-[12px] bg-green/10 p-4 font-medium text-green-text" role="status"><Check className="size-5" /> On its way. Check your inbox.</p>

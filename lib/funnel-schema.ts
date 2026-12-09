@@ -9,11 +9,11 @@ export const timelineOptions = ["ASAP", "Within 30 days", "Within 90 days", "Jus
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Mind adding your full name?"),
-  email: z.string().trim().email("That email looks off — mind checking it?"),
+  email: z.string().trim().email("That email looks off. Mind checking it?"),
   phone: z
     .string()
     .trim()
-    .refine((v) => v.replace(/\D/g, "").length === 10, "That number looks short — 10 digits, please."),
+    .refine((v) => v.replace(/\D/g, "").length === 10, "That number looks short. 10 digits, please."),
   consent: z.boolean().refine((v) => v, "Please tick this so we can reach you about your review."),
 });
 

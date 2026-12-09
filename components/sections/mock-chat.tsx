@@ -78,7 +78,7 @@ export function MockChat({ script, yourName = "Your business" }: { script: ChatS
               {script.picks.slice(0, picks).map((p, i) => (
                 <motion.li key={p.name} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl bg-surface px-3 py-2">
                   <span className="font-semibold text-ink">{i + 1}. {p.name}</span>
-                  <span className="text-muted"> — {p.why}</span>
+                  <span className="text-muted">: {p.why}</span>
                 </motion.li>
               ))}
             </ol>

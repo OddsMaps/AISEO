@@ -66,7 +66,7 @@ export function TestimonialCarousel({ items }: { items: T[] }) {
       </div>
       {/* All quotes in the HTML for crawlers and no-JS */}
       <noscript>
-        <ul>{items.map((x) => <li key={x.quote}>&ldquo;{x.quote}&rdquo; — {x.name}, {x.role}, {x.business}</li>)}</ul>
+        <ul>{items.map((x) => <li key={x.quote}>&ldquo;{x.quote}&rdquo;, {x.name}, {x.role}, {x.business}</li>)}</ul>
       </noscript>
     </div>
   );

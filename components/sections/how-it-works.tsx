@@ -15,7 +15,7 @@ export function HowItWorksTimeline() {
   return (
     <ol ref={ref} className="relative mx-auto max-w-3xl">
       <div aria-hidden className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
-      <motion.div aria-hidden style={{ scaleY: progress }} className="absolute bottom-6 left-[27px] top-6 w-0.5 origin-top bg-[image:linear-gradient(180deg,#248232,#2ba84a,#7fd492,#2ba84a)] md:left-1/2 md:-translate-x-1/2" />
+      <motion.div aria-hidden style={{ scaleY: progress }} className="absolute bottom-6 left-[27px] top-6 w-0.5 origin-top bg-[image:linear-gradient(180deg,#f55200,#f55200,#cccac7,#f55200)] md:left-1/2 md:-translate-x-1/2" />
       {howItWorks.map((s, i) => (
         <Step key={s.title} i={i} title={s.title} body={s.body} progress={progress} />
       ))}

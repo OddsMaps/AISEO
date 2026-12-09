@@ -5,7 +5,7 @@ export default function AppleIcon() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", background: "#fff", display: "flex", flexWrap: "wrap", alignContent: "center", justifyContent: "center", gap: 14, padding: 34 }}>
-        {["#248232", "#2d3a3a", "#2ba84a", "#7fd492"].map((c) => <div key={c} style={{ width: 48, height: 48, borderRadius: 999, background: c }} />)}
+        {["#f55200", "#4d4848", "#f55200", "#cccac7"].map((c) => <div key={c} style={{ width: 48, height: 48, borderRadius: 999, background: c }} />)}
       </div>
     ),
     size,

@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/config";
 
 interface Booking { name?: string; email?: string; startTime?: string; score?: number; domain?: string }
 
-const COLORS = ["#248232", "#2d3a3a", "#7fd492", "#2ba84a", "#2ba84a"];
+const COLORS = ["#f55200", "#4d4848", "#cccac7", "#f55200", "#f55200"];
 
 function Confetti() {
   // Deterministic pseudo-random spread (pure render)

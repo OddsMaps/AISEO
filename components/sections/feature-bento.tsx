@@ -77,7 +77,6 @@ export function FeatureBento() {
         <SectionHeader id="features-title" eyebrow="Features" title={<>Everything you need to <span className="text-gradient">win AI search</span></>} subtitle="Tracking, intelligence, content and reputation, working together on the signals AI engines actually use." />
         <ul className="grid gap-4 md:grid-cols-3">
           {features.map((f, i) => {
-            const big = i === 0 || i === 5;
             return (
               <li key={f.slug} className={cn(i === 0 && "md:col-span-2", i === 5 && "md:col-span-3")} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
                 <TiltCard className={cn("bento-card h-full rounded-[20px] border border-border bg-card p-6 shadow-e1", i === 0 && "gradient-border")}>

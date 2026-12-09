@@ -21,9 +21,9 @@ export function ScoreGauge({ score, size = 220, label }: { score: number; size?:
       <svg viewBox="0 0 200 112" className="w-full overflow-visible">
         <defs>
           <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#248232" />
-            <stop offset="50%" stopColor="#2ba84a" />
-            <stop offset="100%" stopColor="#2d3a3a" />
+            <stop offset="0%" stopColor="#f55200" />
+            <stop offset="50%" stopColor="#f55200" />
+            <stop offset="100%" stopColor="#4d4848" />
           </linearGradient>
         </defs>
         <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--border)" strokeWidth="14" strokeLinecap="round" />

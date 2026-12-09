@@ -5,7 +5,7 @@ export const faviconSources = (domain: string) => [
   `https://icons.duckduckgo.com/ip3/${encodeURIComponent(domain)}.ico`,
 ];
 
-const MONO_COLORS = ["#248232", "#2d3a3a", "#2ba84a", "#2ba84a", "#1d6e2a", "#040f0f", "#2d3a3a"];
+const MONO_COLORS = ["#f55200", "#4d4848", "#f55200", "#f55200", "#8a2e00", "#1a1a1a", "#4d4848"];
 
 export function monogram(domain: string) {
   return {

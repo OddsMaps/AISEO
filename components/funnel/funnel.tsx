@@ -53,7 +53,7 @@ const STEPS: Step[] = [
     kind: "choice",
     key: "budget",
     title: "Current monthly marketing budget?",
-    hint: "Helps us recommend the right plan — not a price.",
+    hint: "Helps us recommend the right plan, not a price.",
     options: opts("budget", budgetOptions),
   },
   { kind: "choice", key: "goal", title: "What's your #1 goal?", options: opts("goal", goalOptions) },

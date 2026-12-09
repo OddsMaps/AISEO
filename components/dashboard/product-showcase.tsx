@@ -104,7 +104,7 @@ export function ProductShowcase() {
                       <th scope="row" className="px-4 py-3 text-left font-medium text-ink">&ldquo;{r.prompt}&rdquo;</th>
                       {r.ranks.map((rk, i) => (
                         <td key={i} className="px-2 py-3 text-center tabular">
-                          {rk ? <span className={cn("inline-grid size-7 place-items-center rounded-full text-xs font-semibold", rk === 1 ? "bg-green/15 text-green-text" : rk <= 3 ? "bg-primary-soft text-primary" : "bg-surface text-muted")}>#{rk}</span> : <span className="text-muted">—</span>}
+                          {rk ? <span className={cn("inline-grid size-7 place-items-center rounded-full text-xs font-semibold", rk === 1 ? "bg-green/15 text-green-text" : rk <= 3 ? "bg-primary-soft text-primary" : "bg-surface text-muted")}>#{rk}</span> : <span className="text-muted">-</span>}
                         </td>
                       ))}
                       <td className="px-4 py-3 text-right">
