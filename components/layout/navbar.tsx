@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { mainNav, type NavItem } from "@/lib/content/nav";
-import { Button } from "@/components/ui/button";
 import { useFunnel } from "@/components/funnel/funnel-context";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -15,20 +14,25 @@ import { MobileNav } from "./mobile-nav";
 
 export function Navbar({ minimal = false }: { minimal?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pathname = usePathname();
   const { open } = useFunnel();
   // The home hero is a dark stage: keep the bar in ink tones until the visitor scrolls.
-  const onDark = pathname === "/" && !scrolled;
+  const onDark = pathname === "/" && overHero;
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const on = () => {
+      setScrolled(window.scrollY > 24);
+      const hero = document.querySelector(".hero-dark + .forest") ?? document.querySelector(".hero-dark");
+      setOverHero(!!hero && hero.getBoundingClientRect().bottom > 90);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [pathname]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close menus after navigation
   useEffect(() => setOpenMenu(null), [pathname]);
 
@@ -46,17 +50,17 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
     <header
       className={cn(
         onDark && "forest-nav",
-        "fixed inset-x-0 top-0 z-50 transition-[height,background-color,box-shadow,border-color] duration-300 ease-standard",
-        scrolled ? "h-16 border-b border-border bg-bg/80 shadow-e1 backdrop-blur-xl" : "h-[72px] border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-500 ease-standard sm:px-5",
+        scrolled ? "sm:pt-3" : "sm:pt-5",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:shadow-e2">
         Skip to content
       </a>
-      <nav aria-label="Main" className="container-site flex h-full items-center gap-6">
-        <Logo />
+      <nav aria-label="Main" data-scrolled={scrolled || undefined} className="nav-island mx-auto flex h-[60px] items-center gap-4 pl-5 pr-2 lg:gap-6 lg:pl-6">
+        <Logo height={24} className="nav-logo" />
         {!minimal && (
-          <ul className="relative hidden flex-1 items-center justify-center gap-1 lg:flex" onMouseLeave={() => setHover(null)}>
+          <ul className="nav-track relative mx-auto hidden items-center gap-0.5 p-1 lg:flex" onMouseLeave={() => setHover(null)}>
             {mainNav.map((item) => (
               <li key={item.title} className={"items" in item && item.items.length > 4 ? undefined : "relative"} onMouseEnter={() => ("items" in item ? enter(item.title) : setOpenMenu(null))} onMouseLeave={leave}>
                 {"items" in item ? (
@@ -67,15 +71,15 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                     onClick={() => setOpenMenu((m) => (m === item.title ? null : item.title))}
                     onMouseEnter={() => setHover(item.title)}
                     onKeyDown={(e) => e.key === "Escape" && setOpenMenu(null)}
-                    className="relative inline-flex h-10 items-center gap-1 rounded-full px-4 text-[15px] font-medium text-text hover:text-ink"
+                    className="relative inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-[14px] font-medium text-text transition-colors hover:text-ink"
                   >
-                    {hover === item.title && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-surface" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
+                    {hover === item.title && <motion.span layoutId="nav-pill" className="nav-pill absolute inset-0 -z-10 rounded-full" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
                     {item.title}
                     <ChevronDown className={cn("size-4 transition-transform duration-200", openMenu === item.title && "rotate-180")} />
                   </button>
                 ) : (
-                  <Link href={item.href} onMouseEnter={() => setHover(item.title)} className="relative inline-flex h-10 items-center rounded-full px-4 text-[15px] font-medium text-text hover:text-ink">
-                    {hover === item.title && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-surface" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
+                  <Link href={item.href} onMouseEnter={() => setHover(item.title)} className="relative inline-flex h-9 items-center rounded-full px-3.5 text-[14px] font-medium text-text transition-colors hover:text-ink">
+                    {hover === item.title && <motion.span layoutId="nav-pill" className="nav-pill absolute inset-0 -z-10 rounded-full" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
                     {item.title}
                   </Link>
                 )}
@@ -88,16 +92,19 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
             ))}
           </ul>
         )}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
           {!minimal && <ThemeToggle />}
           {!minimal && (
-            <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-[15px] font-medium text-ink hover:bg-surface md:inline-flex">
+            <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-[14px] font-medium text-ink transition-colors hover:bg-ink/5 md:inline-flex">
               Log in
             </Link>
           )}
-          <Button size="md" onClick={() => open({ sourceSection: "navbar" })} className="hidden sm:inline-flex">
-            {siteConfig.cta.short}
-          </Button>
+          <button type="button" onClick={() => open({ sourceSection: "navbar" })} className="nav-cta group hidden sm:inline-flex">
+            <span className="relative z-10">{siteConfig.cta.short}</span>
+            <span aria-hidden className="relative z-10 grid size-6 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-rotate-45">
+              <ArrowRight className="size-3.5" />
+            </span>
+          </button>
           {!minimal && <MobileNav />}
         </div>
       </nav>

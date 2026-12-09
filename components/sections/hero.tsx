@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/motion/aurora";
+import { Spotlight } from "@/components/motion/spotlight";
 import { HeroScanner } from "@/components/hero/hero-scanner";
 import { HeroPlanet } from "@/components/hero/hero-planet";
 import { engines } from "@/lib/config";
@@ -11,11 +12,11 @@ const LINE1 = "Is AI recommending your business,".split(" ");
 /** Server-rendered copy with the scanner as a client island. */
 export function Hero() {
   return (
-    <section className="hero hero-dark forest relative isolate flex min-h-[100svh] flex-col items-center overflow-hidden pt-28 md:pt-32" aria-labelledby="hero-title">
+    <section className="hero hero-dark forest relative isolate flex min-h-[100svh] flex-col items-center overflow-hidden pt-32 md:pt-40" aria-labelledby="hero-title">
       <Aurora />
+      <Spotlight />
       <div aria-hidden className="hero-beam" />
       <div aria-hidden className="hero-rays" />
-      <div aria-hidden className="hero-rule hidden md:block" />
       <div className="container-site relative z-10 flex flex-col items-center text-center">
         <Link
           href="/features"
