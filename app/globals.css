@@ -1025,3 +1025,7 @@ select:focus-visible {
   height: 38%;
   background: linear-gradient(180deg, transparent, #141212 92%);
 }
+
+.silk-drift { animation: silk-drift 40s ease-in-out infinite alternate; }
+@keyframes silk-drift { from { transform: scale(1.05) translate(0, 0); } to { transform: scale(1.18) translate(-3%, 2%); } }
+@media (prefers-reduced-motion: reduce) { .silk-drift { animation: none; } }

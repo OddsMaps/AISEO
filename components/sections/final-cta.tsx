@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Aurora } from "@/components/motion/aurora";
 import { HeroScanner } from "@/components/hero/hero-scanner";
 import { siteConfig } from "@/lib/config";
@@ -5,6 +6,8 @@ import { siteConfig } from "@/lib/config";
 export function FinalCTA() {
   return (
     <section className="forest noise relative isolate overflow-hidden py-24 md:py-32" aria-labelledby="final-cta-title">
+      <Image src="/art/silk-dark-3.webp" alt="" fill sizes="100vw" aria-hidden className="silk-drift -z-10 object-cover opacity-60" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,transparent,#141212_85%)]" />
       <Aurora />
       <div className="container-site flex flex-col items-center text-center" data-reveal>
         <h2 id="final-cta-title" className="h2 max-w-3xl">
