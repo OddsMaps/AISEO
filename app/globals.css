@@ -1421,3 +1421,6 @@ footer.forest { border-radius: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0 0
 .timeline-rail { position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary) 15%, transparent)); border-radius: 2px; transform-origin: top; transition: transform 1.4s var(--ease-standard) .2s; }
 .js [data-reveal]:not([data-revealed]) .timeline-rail { transform: scaleY(0); }
 .dark .bx-chip { color: #ffb38a; background: rgba(245,82,0,.15); border-color: rgba(245,82,0,.3); }
+.case-card .cover-line { filter: drop-shadow(0 0 6px rgba(255, 140, 80, .8)); }
+.case-card .cover-dot { filter: drop-shadow(0 0 8px #F55200); animation: bx-pulse 2s infinite; }
+.case-card:hover { box-shadow: 0 40px 80px -40px rgba(245, 82, 0, .45), 0 0 0 1px rgba(245, 82, 0, .35); }
