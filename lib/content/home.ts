@@ -87,7 +87,7 @@ export const engagements = [
 
 export const comparisonRows: { label: string; us: boolean; them: boolean | "partial" }[] = [
   { label: "Tracks ChatGPT, Gemini, Perplexity & AI Overviews", us: true, them: false },
-  { label: "Industry-specialized (auto, aesthetics, dental)", us: true, them: "partial" },
+  { label: "Playbooks tailored to your industry and market", us: true, them: "partial" },
   { label: "Live visibility dashboard", us: true, them: false },
   { label: "Monthly content written to be quoted by AI", us: true, them: false },
   { label: "Competitor alerts when AI changes its answer", us: true, them: false },

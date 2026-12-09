@@ -2,6 +2,7 @@ import { Check, Minus, X } from "lucide-react";
 import { comparisonRows } from "@/lib/content/home";
 import { siteConfig } from "@/lib/config";
 import { SectionHeader } from "./section-header";
+import { Wordmark } from "@/components/layout/logo";
 
 function Cell({ v }: { v: boolean | "partial" }) {
   if (v === true) return <span className="mx-auto grid size-7 place-items-center rounded-full bg-green/15 text-green-text"><Check className="size-4" strokeWidth={3} /><span className="sr-only">Yes</span></span>;
@@ -13,14 +14,14 @@ export function ComparisonSection() {
   return (
     <section className="section" aria-labelledby="compare-title">
       <div className="container-site max-w-4xl">
-        <SectionHeader id="compare-title" eyebrow="Why ROAR" title={<>{siteConfig.name} vs a <span className="text-gradient">typical SEO agency</span></>} subtitle="Traditional SEO still matters. But it wasn't built for a world where AI picks the winners." />
+        <SectionHeader id="compare-title" eyebrow="Why ROAR" title={<><Wordmark className="-mb-[0.02em] mr-[0.06em]" /> vs a <span className="text-gradient">typical SEO agency</span></>} subtitle="Traditional SEO still matters. But it wasn't built for a world where AI picks the winners." />
         <div className="overflow-x-auto rounded-[20px] border border-border bg-card shadow-e2" data-reveal>
           <table className="w-full min-w-[520px] text-[15px]">
             <caption className="sr-only">Comparison of {siteConfig.name} and a traditional SEO agency</caption>
             <thead>
               <tr className="border-b border-border">
                 <th scope="col" className="px-5 py-4 text-left text-sm font-medium text-muted">Capability</th>
-                <th scope="col" className="w-36 bg-primary-soft px-5 py-4 text-center font-display text-base font-semibold text-primary">{siteConfig.name}</th>
+                <th scope="col" className="w-36 bg-primary-soft px-5 py-4 text-center"><Wordmark height="18px" className="mx-auto align-middle" /></th>
                 <th scope="col" className="w-36 px-5 py-4 text-center text-sm font-medium text-muted">Traditional SEO agency</th>
               </tr>
             </thead>

@@ -21,3 +21,11 @@ export function BrandStamp({ size = 40, className = "", label }: { size?: number
     <img src="/brand/roar-mark.svg" alt={label ?? ""} aria-hidden={label ? undefined : true} width={size} height={size} className={`block ${className}`} style={{ width: size, height: size, objectFit: "contain" }} />
   );
 }
+
+/** Inline wordmark that sits in running text or a heading; sized in em so it matches the type around it. */
+export function Wordmark({ className = "", height = "0.78em" }: { className?: string; height?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG
+    <img src="/brand/roar-wordmark.svg" alt={siteConfig.name} width={Math.round(26 * WORDMARK_RATIO)} height={26} className={`inline-block align-baseline ${className}`} style={{ height, width: "auto" }} />
+  );
+}
