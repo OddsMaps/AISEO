@@ -9,6 +9,7 @@ import { useFunnel } from "@/components/funnel/funnel-context";
 import { engines, siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { EngineGlyph } from "@/components/hero/engine-glyph";
+import { Glyph } from "@/components/ui/glyph";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileNav } from "./mobile-nav";
@@ -127,15 +128,10 @@ function MegaMenu({ title, items, onPick }: { title: string; items: readonly Nav
         <div className={cn("flex flex-col", wide && "col-span-2")}>
         <ul className={cn("grid content-start gap-1 p-1", wide && "grid-cols-2")} aria-label={title}>
           {items.map((it, i) => {
-            const Icon = it.icon;
             return (
               <motion.li key={it.href} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, duration: 0.25, ease: [0.2, 0, 0, 1] }}>
                 <Link href={it.href} onClick={onPick} className="mega-item group flex gap-3.5 rounded-[14px] p-3">
-                  {Icon && (
-                    <span className="mega-icon grid size-10 shrink-0 place-items-center rounded-[11px]">
-                      <Icon className="size-[18px]" strokeWidth={1.75} />
-                    </span>
-                  )}
+                  {it.glyph && <Glyph kind={it.glyph} size={42} />}
                   <span>
                     <span className="flex items-center gap-1 text-[14.5px] font-semibold tracking-[-0.01em] text-ink">
                       {it.title}

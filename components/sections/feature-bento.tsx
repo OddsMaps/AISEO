@@ -80,10 +80,8 @@ export function FeatureBento() {
             return (
               <li key={f.slug} className={cn(i === 0 && "md:col-span-2", i === 5 && "md:col-span-3")} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
                 <TiltCard className={cn("bento-card h-full rounded-[20px] border border-border bg-card p-6 shadow-e1", i === 0 && "gradient-border")}>
-                  <Link href={`/features/${f.slug}`} className="relative flex h-full flex-col">
-                    <span className="grid size-10 place-items-center rounded-[10px] bg-primary-soft text-primary">
-                      <FeatureIcon name={f.icon} />
-                    </span>
+                  <Link href={`/features/${f.slug}`} className="group relative flex h-full flex-col">
+                    <FeatureIcon name={f.icon} size={48} />
                     <h3 className="mt-4 font-display text-xl font-semibold text-ink">{f.title}</h3>
                     <p className="mt-2 text-[15px] text-text">{f.short}</p>
                     <Visual slug={f.slug} />

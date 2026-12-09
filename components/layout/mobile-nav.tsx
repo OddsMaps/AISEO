@@ -1,4 +1,5 @@
 "use client";
+import { Glyph } from "@/components/ui/glyph";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -67,7 +68,7 @@ export function MobileNav() {
                             {item.items.map((it) => (
                               <li key={it.href}>
                                 <Link href={it.href} className="flex items-center gap-3 rounded-[12px] px-2 py-2.5 text-text hover:bg-surface">
-                                  {it.icon && <it.icon className="size-5 text-primary" strokeWidth={1.75} />}
+                                  {it.glyph && <Glyph kind={it.glyph} size={32} />}
                                   {it.title}
                                 </Link>
                               </li>

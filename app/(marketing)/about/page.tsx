@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Compass, Eye, HeartHandshake, Target, UserRound } from "lucide-react";
+import { Glyph } from "@/components/ui/glyph";
+import { UserRound } from "lucide-react";
 import { PageHero } from "@/components/page/page-hero";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -16,10 +17,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const VALUES = [
-  { icon: Eye, title: "Radical clarity", body: "Every client sees exactly what AI says about them, prompt by prompt." },
-  { icon: HeartHandshake, title: "Honest promises", body: "We never guarantee rankings. We show progress you can verify." },
-  { icon: Target, title: "Specialists, not generalists", body: "We go deep in the industries we serve." },
-  { icon: Compass, title: "Built for what's next", body: "AI search changes monthly. So do our playbooks." },
+  { glyph: "scan" as const, title: "Radical clarity", body: "Every client sees exactly what AI says about them, prompt by prompt." },
+  { glyph: "chart" as const, title: "Honest promises", body: "We never guarantee rankings. We show progress you can verify." },
+  { glyph: "radar" as const, title: "Deep playbooks, any industry", body: "We learn how your customers ask AI, then build for exactly that." },
+  { glyph: "road" as const, title: "Built for what's next", body: "AI search changes monthly. So do our playbooks." },
 ];
 
 // TODO: press mentions. Leave empty until there are real ones; the block hides itself.
@@ -65,7 +66,7 @@ export default function AboutPage() {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v, i) => (
               <li key={v.title} className="rounded-[20px] border border-border bg-card p-6 shadow-e1" data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
-                <span className="grid size-10 place-items-center rounded-[10px] bg-primary-soft text-primary"><v.icon className="size-5" strokeWidth={1.75} /></span>
+                <Glyph kind={v.glyph} size={44} />
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">{v.title}</h3>
                 <p className="mt-2 text-text">{v.body}</p>
               </li>

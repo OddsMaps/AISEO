@@ -32,8 +32,8 @@ export default function FeaturesPage() {
           {features.map((f, i) => (
             <li key={f.slug} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
               <TiltCard className="h-full rounded-[20px] border border-border bg-card shadow-e1">
-                <Link href={`/features/${f.slug}`} className="relative flex h-full flex-col p-6">
-                  <span className="grid size-12 place-items-center rounded-[14px] bg-primary-soft text-primary"><FeatureIcon name={f.icon} className="size-6" /></span>
+                <Link href={`/features/${f.slug}`} className="group relative flex h-full flex-col p-6">
+                  <FeatureIcon name={f.icon} size={48} />
                   <h2 className="mt-5 font-display text-xl font-semibold text-ink">{f.title}</h2>
                   <p className="mt-2 text-text">{f.short}</p>
                   <p className="mt-4 font-display text-2xl font-bold text-ink">{f.stat.value} <span className="font-sans text-sm font-normal text-muted">{f.stat.label}</span></p>

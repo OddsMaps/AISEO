@@ -65,7 +65,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                 </div>
                 <div aria-hidden className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-[20px] border border-border bg-card shadow-e2">
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,var(--primary-soft),transparent_60%)]" />
-                  <span className="relative grid size-20 place-items-center rounded-[22px] bg-card text-primary shadow-e3"><FeatureIcon name={f.icon} className="size-9" /></span>
+                  <FeatureIcon name={f.icon} size={80} className="relative" />
                   <span className="absolute bottom-5 left-5 right-5 h-2 rounded-full bg-surface"><span className="grow-x block h-full rounded-full bg-[image:var(--gradient)]" style={{ width: `${55 + i * 12}%` }} /></span>
                 </div>
               </div>

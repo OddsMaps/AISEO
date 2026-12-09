@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LayoutDashboard, FileText, Handshake, Wrench } from "lucide-react";
+import { Glyph } from "@/components/ui/glyph";
 import { PageHero } from "@/components/page/page-hero";
 import { AgencyForm } from "@/components/funnel/agency-form";
 import { FAQSection } from "@/components/sections/faq-section";
@@ -16,10 +16,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const GETS = [
-  { icon: LayoutDashboard, title: "White-label dashboard", body: "Your logo, your colors, your domain. Clients log in to your brand." },
-  { icon: FileText, title: "White-label reports", body: "Monthly reports your clients actually read, branded as yours." },
-  { icon: Wrench, title: "Fulfillment handled", body: "Audits, content, citations and optimization delivered by our team." },
-  { icon: Handshake, title: "Partner enablement", body: "Sales decks, demo access and a partner manager to help you close." },
+  { glyph: "grid" as const, title: "White-label dashboard", body: "Your logo, your colors, your domain. Clients log in to your brand." },
+  { glyph: "pages" as const, title: "White-label reports", body: "Monthly reports your clients actually read, branded as yours." },
+  { glyph: "type" as const, title: "Fulfillment handled", body: "Audits, content, citations and optimization delivered by our team." },
+  { glyph: "trophy" as const, title: "Partner enablement", body: "Sales decks, demo access and a partner manager to help you close." },
 ];
 const STEPS = ["Apply and meet your partner manager", "Get demo access and sales materials", "Sell AI visibility under your brand", "We deliver, you own the relationship"];
 
@@ -48,7 +48,7 @@ export default function AgenciesPage() {
             {GETS.map((g, i) => (
               <li key={g.title} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
                 <TiltCard className="h-full rounded-[20px] border border-border bg-card p-6 shadow-e1">
-                  <span className="grid size-10 place-items-center rounded-[10px] bg-primary-soft text-primary"><g.icon className="size-5" strokeWidth={1.75} /></span>
+                  <Glyph kind={g.glyph} size={44} />
                   <h3 className="mt-4 font-display text-lg font-semibold text-ink">{g.title}</h3>
                   <p className="mt-2 text-text">{g.body}</p>
                 </TiltCard>
