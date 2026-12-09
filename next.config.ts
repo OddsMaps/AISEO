@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://roarvisibility.com";
 const canonicalHost = new URL(siteUrl).host;
 const altHost = canonicalHost.startsWith("www.") ? canonicalHost.slice(4) : `www.${canonicalHost}`;
 const indexNowKey = process.env.INDEXNOW_KEY;
@@ -16,6 +16,8 @@ const csp = [
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -53,7 +55,9 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "X-DNS-Prefetch-Control", value: "on" },
         ],
       },
       { source: "/md/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },

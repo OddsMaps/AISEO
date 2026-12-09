@@ -38,7 +38,7 @@ export function ProductShowcase() {
           <span className="size-3 rounded-full bg-red/60" />
           <span className="size-3 rounded-full bg-yellow/60" />
           <span className="size-3 rounded-full bg-green/60" />
-          <span className="mx-auto hidden rounded-full bg-card px-4 py-1 text-xs text-muted sm:block">app.roar.example/dashboard</span>
+          <span className="mx-auto hidden rounded-full bg-card px-4 py-1 text-xs text-muted sm:block">app.roarvisibility.com/dashboard</span>
         </div>
         {/* Tabs */}
         <div role="tablist" aria-label="Dashboard views" className="flex gap-1 overflow-x-auto border-b border-border px-3 pt-2">
