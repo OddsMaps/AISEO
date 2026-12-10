@@ -3,7 +3,7 @@ import { useEffect, useId, useState } from "react";
 import { animate, motion, useReducedMotion } from "motion/react";
 
 /** Semicircle 0-100 gauge with the signature gradient arc and count-up. */
-export function ScoreGauge({ score, size = 220, label }: { score: number; size?: number; label?: string }) {
+export function ScoreGauge({ score, size = 220, label, name = "AI Visibility Score" }: { score: number; size?: number; label?: string; name?: string }) {
   const id = useId();
   const reduce = useReducedMotion();
   const [animated, setShown] = useState(0);
@@ -17,7 +17,7 @@ export function ScoreGauge({ score, size = 220, label }: { score: number; size?:
   const r = 80;
   const len = Math.PI * r;
   return (
-    <div className="relative inline-block" style={{ width: size }} role="img" aria-label={`AI Visibility Score ${score} out of 100${label ? `, ${label}` : ""}`}>
+    <div className="relative inline-block" style={{ width: size }} role="img" aria-label={`${name} ${score} out of 100${label ? `, ${label}` : ""}`}>
       <svg viewBox="0 0 200 112" className="w-full overflow-visible">
         <defs>
           <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">

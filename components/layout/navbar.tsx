@@ -175,7 +175,7 @@ function MegaMenu({ title, items, onPick }: { title: string; items: readonly Nav
               ))}
             </span>
             <span className="text-[13px] leading-snug text-text">
-              <span className="font-semibold text-ink">Free 30 second scan.</span> See what {engines.length} AI engines say about you.
+              <span className="font-semibold text-ink">Free 30 second scan.</span> See who is beating you nearby.
             </span>
             <ArrowRight className="ml-auto size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
           </Link>

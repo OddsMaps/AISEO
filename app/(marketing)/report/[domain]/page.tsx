@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { isValidDomain, normalizeDomain } from "@/lib/scan/normalize";
-import { mockScan } from "@/lib/scan/mock";
+import { safeAudit } from "@/lib/scan/audit";
 import { ScoreGauge } from "@/components/hero/score-gauge";
 import { CTAButton } from "@/components/funnel/cta-button";
 import { siteConfig } from "@/lib/config";
@@ -16,8 +16,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ domain: string }> }): Promise<Metadata> {
   const domain = normalizeDomain(decodeURIComponent((await params).domain));
   return {
-    title: `AI Visibility Report for ${domain}`,
-    description: `See how ChatGPT, Gemini and Google AI see ${domain}. Run your own free AI visibility check with ${siteConfig.name}.`,
+    title: `Local Presence Audit for ${domain}`,
+    description: `How ${domain} stacks up against its real local competitors. Run your own free check with ${siteConfig.name}.`,
     robots: { index: false, follow: true },
     alternates: { canonical: `/report/${domain}` },
   };
@@ -27,14 +27,30 @@ async function Report({ params }: { params: Promise<{ domain: string }> }) {
   await connection(); // render per request
   const domain = normalizeDomain(decodeURIComponent((await params).domain));
   if (!isValidDomain(domain)) notFound();
-  const r = mockScan(domain);
+  const r = await safeAudit(domain);
+  const top = r.competitors[0];
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="eyebrow mb-3">AI visibility report</p>
-      <h1 className="h2">{domain}</h1>
-      <p className="mt-2 text-muted">{r.industry} · preview estimate</p>
-      <div className="mt-8 rounded-[24px] border border-border bg-card p-8 shadow-e3"><ScoreGauge score={r.score} label={r.label} /></div>
-      <p className="prose-width mt-8 text-lg text-text">Want the full picture for your business? Get a free AI visibility review with 100+ real buyer prompts.</p>
+      <p className="eyebrow mb-3">Local presence audit</p>
+      <h1 className="h2">{r.business?.name ?? domain}</h1>
+      <p className="mt-2 text-muted">{r.business?.category ? `${r.business.category} · ${domain}` : domain}</p>
+      {r.status !== "unavailable" ? (
+        <>
+          <div className="mt-8 rounded-[24px] border border-border bg-card p-8 shadow-e3">
+            <ScoreGauge score={r.score} label={r.label} name="Local presence score" />
+          </div>
+          {top && top.threat !== "Low" && (
+            <p className="prose-width mt-6 text-text">
+              Biggest local threat: <span className="font-medium text-ink">{top.name}</span>. {top.reason}
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="prose-width mt-8 text-text">
+          The live check is busy right now. Try again shortly.
+        </p>
+      )}
+      <p className="prose-width mt-8 text-lg text-text">Want a plan to beat your local competition in Google and AI answers? Book a free strategy call.</p>
       <div className="mt-6"><CTAButton source="report-page" /></div>
     </div>
   );

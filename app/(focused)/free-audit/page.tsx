@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
   noindex: true, // ad landing page: avoid duplicating the indexable free checker page
 });
 
-const PROOF = ["Checks 6 AI engines in one scan", "See which competitors AI recommends instead", "Get a custom plan on a free strategy call"];
+const PROOF = ["Checks the signals Google and AI rely on", "Shows your real nearby competitors", "Get a custom plan on a free strategy call"];
 
 export default function FreeAuditPage() {
   const t = testimonials[0];
@@ -38,7 +38,7 @@ export default function FreeAuditPage() {
         <div className="container-site flex flex-col items-center text-center">
           <p className="intro-pop eyebrow mb-4">Free AI visibility audit</p>
           <h1 className="intro h1 max-w-4xl" style={{ "--d": 100 } as React.CSSProperties}>Does ChatGPT recommend <span className="text-gradient">your business?</span></h1>
-          <p className="intro prose-width mt-6 text-lg text-text sm:text-xl" style={{ "--d": 300 } as React.CSSProperties}>Enter your website. In 30 seconds you&apos;ll see how AI engines see you, and who they recommend instead.</p>
+          <p className="intro prose-width mt-6 text-lg text-text sm:text-xl" style={{ "--d": 300 } as React.CSSProperties}>Enter your website. In 30 seconds you&apos;ll see whether Google and AI can clearly find you, and which competitors nearby are the biggest threat.</p>
           <div className="intro-pop mt-10 flex w-full justify-center" style={{ "--d": 500 } as React.CSSProperties}><HeroScanner source="free-audit" /></div>
           <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-text">
             {PROOF.map((p) => <li key={p} className="flex items-center gap-2"><CheckCircle2 className="size-4 text-green-text" />{p}</li>)}
