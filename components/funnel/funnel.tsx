@@ -243,9 +243,10 @@ export function Funnel({ context, onClose, fullPage }: { context: FunnelContext;
             <p className="text-xs text-muted">Free AI visibility review</p>
           </div>
         </div>
-        {context.scanResult && (
+        {context.scanResult?.status === "ok" && (
           <div className="flex flex-col items-center rounded-[20px] border border-border bg-card p-4">
-            <ScoreGauge score={context.scanResult.score} size={150} label={context.scanResult.label} />
+            <p className="mb-1 text-xs font-medium text-muted">Google profile score</p>
+            <ScoreGauge score={context.scanResult.score} size={150} label={context.scanResult.label} name="Google profile score" />
           </div>
         )}
         <AnimatePresence mode="wait">
