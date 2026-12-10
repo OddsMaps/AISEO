@@ -10,7 +10,7 @@ import { ChevronDown } from "lucide-react";
 import { mainNav } from "@/lib/content/nav";
 import { Button } from "@/components/ui/button";
 import { useFunnel } from "@/components/funnel/funnel-context";
-import { siteConfig } from "@/lib/config";
+import { appUrl, siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -100,9 +100,9 @@ export function MobileNav() {
                 </li>
               ))}
               <li>
-                <Link href="/login" className="block py-4 text-lg font-medium text-ink">
+                <a href={`${appUrl}/login`} className="block py-4 text-lg font-medium text-ink">
                   Log in
-                </Link>
+                </a>
               </li>
             </ul>
             <div className="mt-6 flex shrink-0 items-center justify-between">

@@ -1,15 +1,15 @@
 // Lightweight SVG charts (no chart library: keeps the bundle lean for Core Web Vitals).
 import { cn } from "@/lib/utils";
 
-export function LineChart({ series, labels, height = 220 }: { series: { name: string; color: string; data: number[] }[]; labels: string[]; height?: number }) {
+export function LineChart({ series, labels, height = 220, label = "Share of AI voice over time: you rise from 12% to 44% while competitors decline" }: { series: { name: string; color: string; data: number[] }[]; labels: string[]; height?: number; label?: string }) {
   const w = 560;
   const h = height;
-  const pad = { l: 28, r: 8, t: 10, b: 24 };
+  const pad = { l: 28, r: 18, t: 10, b: 24 };
   const max = 50;
   const x = (i: number) => pad.l + (i / (labels.length - 1)) * (w - pad.l - pad.r);
   const y = (v: number) => pad.t + (1 - v / max) * (h - pad.t - pad.b);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full" role="img" aria-label="Share of AI voice over time: you rise from 12% to 44% while competitors decline">
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full" role="img" aria-label={label}>
       {[0, 10, 20, 30, 40, 50].map((g) => (
         <g key={g}>
           <line x1={pad.l} x2={w - pad.r} y1={y(g)} y2={y(g)} stroke="var(--border)" strokeDasharray={g ? "3 4" : undefined} />
