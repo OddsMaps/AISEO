@@ -65,7 +65,8 @@ const shortAddress = (display: string, name?: string) =>
     .split(", ")
     .filter((p, i) => !(i === 0 && p === name) && !/Community Board|County$|^United States$/.test(p))
     .slice(0, 4)
-    .join(", ");
+    .join(", ")
+    .replace(/^(\d+[A-Za-z]?), /, "$1 ");
 
 function fromNominatim(h: NominatimHit): MapPlace {
   const tags = { ...(h.extratags ?? {}) };

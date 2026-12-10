@@ -249,7 +249,7 @@ export async function auditDomain(domain: string): Promise<ScanResult> {
   const business: BusinessInfo = {
     name: self?.name ?? id.name,
     address: self?.address || id.address,
-    category: cat ? catLabel(cat) : undefined,
+    category: self?.tags.cuisine && cat?.key === "amenity" ? `${catLabel({ key: "", value: self.tags.cuisine.split(";")[0].trim() })} restaurant` : cat ? catLabel(cat) : undefined,
     mapUrl: self ? osmUrl(self.id) : undefined,
     onMap: !!self,
     selfRating: id.selfRating,

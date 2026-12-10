@@ -306,8 +306,8 @@ function ResultsCard({ result, source, onReset }: { result: ScanResult; source: 
               {result.status === "ok" && (
                 <p className="text-xs text-muted">
                   {result.competitorsFound > 0
-                    ? `${result.competitorsFound} ${b?.category ? b.category.toLowerCase() : "similar"} ${result.competitorsFound === 1 ? "business" : "businesses"} within ${result.radiusMi} mi. Top threats shown.`
-                    : `No ${b?.category?.toLowerCase() ?? "same-category"} businesses mapped within ${result.radiusMi} mi.`}
+                    ? `${result.competitorsFound} same-category ${result.competitorsFound === 1 ? "business" : "businesses"} within ${result.radiusMi} mi. Top threats shown.`
+                    : `No same-category businesses mapped within ${result.radiusMi} mi.`}
                 </p>
               )}
             </div>
