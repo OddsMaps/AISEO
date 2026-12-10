@@ -47,7 +47,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      <section className="section bg-surface" aria-labelledby="pains-title">
+      <section className="section pt-0" aria-labelledby="pains-title">
         <div className="container-site">
           <h2 id="pains-title" className="h2 mb-12 text-center" data-reveal>Why {ind.name.toLowerCase()} lose AI recommendations</h2>
           <ul className="grid gap-5 md:grid-cols-3">

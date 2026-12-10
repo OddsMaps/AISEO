@@ -41,7 +41,7 @@ export default function AgenciesPage() {
           </ol>
         </div>
       </section>
-      <section className="section bg-surface" aria-labelledby="gets">
+      <section className="section pt-0" aria-labelledby="gets">
         <div className="container-site">
           <h2 id="gets" className="h2 mb-10 text-center" data-reveal>What partners get</h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

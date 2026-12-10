@@ -45,7 +45,7 @@ export default function FreeAuditPage() {
           </ul>
         </div>
       </section>
-      <section className="section bg-surface">
+      <section className="section">
         <div className="container-site grid max-w-5xl gap-10 lg:grid-cols-2">
           <figure className="rounded-[24px] border border-border bg-card p-8 shadow-e2" data-reveal>
             <div className="flex text-green">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden />)}</div>

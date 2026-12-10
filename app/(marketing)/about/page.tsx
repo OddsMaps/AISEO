@@ -44,7 +44,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section bg-surface" aria-labelledby="team">
+      <section className="section pt-0" aria-labelledby="team">
         <div className="container-site">
           <h2 id="team" className="h2 mb-10 text-center" data-reveal>The team</h2>
           <ul className="mx-auto grid max-w-xl gap-5">

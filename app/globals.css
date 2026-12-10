@@ -1411,3 +1411,13 @@ select:focus-visible {
 .case-card .cover-line { filter: drop-shadow(0 0 6px rgba(255, 140, 80, .8)); }
 .case-card .cover-dot { filter: drop-shadow(0 0 8px #F55200); animation: bx-pulse 2s infinite; }
 .case-card:hover { box-shadow: 0 40px 80px -40px rgba(245, 82, 0, .45), 0 0 0 1px rgba(245, 82, 0, .35); }
+
+/* Interior page heroes: fade their glow and dot grid out at the bottom edge */
+.page-hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+/* Footer: same glowing hairline seam as the dark bands */
+footer.forest { position: relative; }
+footer.forest::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(245, 82, 0, 0.55) 30%, rgba(255, 170, 120, 0.8) 50%, rgba(245, 82, 0, 0.55) 70%, transparent);
+}
+.final-cta.panel { box-shadow: none; }

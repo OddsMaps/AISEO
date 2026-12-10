@@ -53,7 +53,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="section bg-surface" aria-labelledby="benefits-title">
+      <section className="section pt-0" aria-labelledby="benefits-title">
         <div className="container-site">
           <h2 id="benefits-title" className="h2 mb-12 text-center" data-reveal>What you get with {f.title}</h2>
           <div className="space-y-14">

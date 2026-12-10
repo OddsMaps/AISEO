@@ -9,9 +9,12 @@ export function PageHero({
 }: { crumbs?: { name: string; path: string }[]; eyebrow?: string; title: React.ReactNode; answer?: React.ReactNode; children?: React.ReactNode; center?: boolean; updated?: string }) {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-28 md:pb-20 md:pt-32">
-      <Aurora />
-      <div aria-hidden className="dot-grid absolute inset-0 -z-10 opacity-60" />
-      <Spotlight />
+      {/* Background layers fade out at the bottom so the hero melts into the next section. */}
+      <div aria-hidden className="page-hero-bg absolute inset-0 -z-10">
+        <Aurora />
+        <div className="dot-grid absolute inset-0 opacity-60" />
+        <Spotlight />
+      </div>
       <div className={cn("container-site", center && "flex flex-col items-center text-center")}>
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <p className="intro-pop eyebrow mb-4">{eyebrow}</p>}
