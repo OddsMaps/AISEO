@@ -52,6 +52,9 @@ export const siteConfig = {
   trustLine: "No obligation · Takes 60 seconds · Your data stays private",
 } as const;
 
+/** Client dashboard (app subdomain). */
+export const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.roarvisibility.com";
+
 export const engines = [
   "ChatGPT",
   "Gemini",

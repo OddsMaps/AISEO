@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { mainNav, type NavItem } from "@/lib/content/nav";
 import { useFunnel } from "@/components/funnel/funnel-context";
-import { engines, siteConfig } from "@/lib/config";
+import { appUrl, engines, siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { EngineGlyph } from "@/components/hero/engine-glyph";
 import { Glyph } from "@/components/ui/glyph";
@@ -118,9 +118,9 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
         <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
           {!minimal && <ThemeToggle />}
           {!minimal && (
-            <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-[14px] font-medium text-ink transition-colors hover:bg-ink/5 md:inline-flex">
+            <a href={`${appUrl}/login`} className="hidden h-10 items-center rounded-full px-4 text-[14px] font-medium text-ink transition-colors hover:bg-ink/5 md:inline-flex">
               Log in
-            </Link>
+            </a>
           )}
           <button type="button" onClick={() => open({ sourceSection: "navbar" })} className="nav-cta group hidden sm:inline-flex">
             <span className="relative z-10">{siteConfig.cta.short}</span>
