@@ -115,7 +115,6 @@ function ScanPanel({ domain, onDone, onError }: { domain: string; onDone: (r: Sc
   const reduce = useReducedMotion();
   const panelRef = useScrollIntoView();
   const [step, setStep] = useState(0);
-  const [skipped, setSkipped] = useState(false);
   const resultRef = useRef<ScanResult | null>(null);
   const doneRef = useRef(false);
   const cbs = useRef({ onDone, onError });
@@ -136,7 +135,7 @@ function ScanPanel({ domain, onDone, onError }: { domain: string; onDone: (r: Sc
   }, [reduce]);
 
   useEffect(() => {
-    if ((step >= STEPS.length || skipped) && !doneRef.current) {
+    if (step >= STEPS.length && !doneRef.current) {
       const finish = () => {
         if (resultRef.current) {
           doneRef.current = true;
@@ -145,7 +144,7 @@ function ScanPanel({ domain, onDone, onError }: { domain: string; onDone: (r: Sc
       };
       finish();
     }
-  }, [step, skipped]);
+  }, [step]);
 
   const pct = Math.min(1, step / STEPS.length);
   const engineDone = Math.max(0, Math.min(6, step - 1));
@@ -154,11 +153,7 @@ function ScanPanel({ domain, onDone, onError }: { domain: string; onDone: (r: Sc
 
   return (
     <motion.div ref={panelRef} {...panelMotion} className="w-full max-w-[860px] overflow-hidden rounded-[24px] border border-border bg-card text-left shadow-e3">
-      <PanelHeader domain={domain}>
-        <button type="button" onClick={() => setSkipped(true)} className="link-underline text-sm text-muted hover:text-ink">
-          Skip
-        </button>
-      </PanelHeader>
+      <PanelHeader domain={domain} />
       <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[1fr_1.1fr]">
         <div>
           <div className="mb-5 flex items-center gap-4">
