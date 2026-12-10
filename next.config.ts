@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
       // Placeholder person bylines were replaced by the team byline.
       { source: "/authors/founder", destination: "/authors/roar-team", permanent: true },
       { source: "/authors/head-of-strategy", destination: "/authors/roar-team", permanent: true },
+      // Case study stories moved from /results to their own library.
+      { source: "/results/:slug", destination: "/case-studies/:slug", permanent: true },
     ];
   },
   async rewrites() {

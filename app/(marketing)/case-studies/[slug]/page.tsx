@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCaseStudy((await params).slug);
   if (!c) return {};
-  return pageMetadata({ title: c.seoTitle, description: c.seoDescription, path: `/results/${c.slug}`, type: "article" });
+  return pageMetadata({ title: c.seoTitle, description: c.seoDescription, path: `/case-studies/${c.slug}`, type: "article" });
 }
 
 function Section({ id, eyebrow, title, children, className }: { id: string; eyebrow: string; title: string; children: React.ReactNode; className?: string }) {
@@ -38,7 +38,7 @@ function Section({ id, eyebrow, title, children, className }: { id: string; eyeb
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const c = getCaseStudy((await params).slug);
   if (!c) notFound();
-  const path = `/results/${c.slug}`;
+  const path = `/case-studies/${c.slug}`;
   const you = c.after.picks[0];
   const more = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
 
@@ -50,7 +50,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           faqPage(c.faqs),
         )}
       />
-      <PageHero crumbs={[{ name: "Results", path: "/results" }, { name: c.industry, path }]} eyebrow={`${c.industry} case study`} title={c.title} answer={c.summary}>
+      <PageHero crumbs={[{ name: "Case studies", path: "/case-studies" }, { name: c.industry, path }]} eyebrow={`${c.industry} case study`} title={c.title} answer={c.summary}>
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted">
           <span className="illus-pill"><Info className="size-3.5" aria-hidden /> Illustrative example</span>
           <span className="illus-pill"><Tag className="size-3.5" aria-hidden /> {c.industry}</span>
@@ -162,12 +162,12 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <section className="mt-20" aria-labelledby="more-cases">
           <div className="flex items-end justify-between gap-4">
             <h2 id="more-cases" className="h3">More case studies</h2>
-            <Link href="/results" className="group inline-flex items-center gap-1 text-sm font-medium text-primary">All results <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
+            <Link href="/case-studies" className="group inline-flex items-center gap-1 text-sm font-medium text-primary">All case studies <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
           </div>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {more.map((x) => (
               <li key={x.slug}>
-                <Link href={`/results/${x.slug}`} className="case-card bento-card flex h-full flex-col rounded-[20px] p-5">
+                <Link href={`/case-studies/${x.slug}`} className="case-card bento-card flex h-full flex-col rounded-[20px] p-5">
                   <span className="w-fit rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary">{x.industry}</span>
                   <span className="mt-3 font-display font-semibold leading-snug text-ink">{x.title}</span>
                   <span className="mt-auto pt-4 font-display text-sm text-muted">Score <span className="font-semibold text-ink">{x.headline.from} → {x.headline.to}</span></span>

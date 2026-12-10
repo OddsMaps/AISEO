@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Eye, Gauge, Info, LineChart, ListChecks, Radar, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Eye, Gauge, Info, LineChart, ListChecks, Radar, ShieldCheck } from "lucide-react";
 import { caseStudies, resultsFaqs } from "@/lib/content/case-studies";
 import { engines, siteConfig } from "@/lib/config";
 import { PageHero } from "@/components/page/page-hero";
@@ -13,13 +13,20 @@ import { CTAButton } from "@/components/funnel/cta-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPage, graph, itemList, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { ResultsGrid } from "./results-grid";
+import { ScoreClimb } from "@/components/sections/score-climb";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Visibility Case Studies: Getting Recommended",
-  description: "Step-by-step AI visibility case studies: how medspas, dealers, dentists, law firms, restaurants and home services got recommended by ChatGPT and Google AI.",
+  title: "AI Visibility Results: Proof It Works",
+  description: "The results of AI visibility work: average score lift, buyer prompts won and before and after ChatGPT answers across six industries, measured monthly.",
   path: "/results",
 });
+
+const MONTHS = Math.max(...caseStudies.map((c) => c.scoreSeries.length));
+const avgSeries = Array.from({ length: MONTHS }, (_, i) => {
+  const vals = caseStudies.map((c) => c.scoreSeries[Math.min(i, c.scoreSeries.length - 1)]);
+  return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+});
+const flips = caseStudies.flatMap((c) => c.promptsWon.filter((p) => p.after === "#1").slice(0, 1).map((p) => ({ ...p, c })));
 
 const avgLift = Math.round(caseStudies.reduce((s, c) => s + (c.headline.to - c.headline.from), 0) / caseStudies.length);
 const promptsWon = caseStudies.reduce((s, c) => s + (c.results.find((r) => /prompts/.test(r.label))?.to ?? 0), 0);
@@ -44,16 +51,16 @@ export default function ResultsPage() {
     <>
       <JsonLd
         data={graph(
-          webPage("CollectionPage", "AI visibility case studies", "/results"),
-          itemList("AI visibility case studies", caseStudies.map((c) => ({ name: c.title, path: `/results/${c.slug}`, description: c.summary }))),
+          webPage("WebPage", "AI visibility results", "/results"),
+          itemList("AI visibility case studies", caseStudies.map((c) => ({ name: c.title, path: `/case-studies/${c.slug}`, description: c.summary }))),
           faqPage(resultsFaqs),
         )}
       />
       <PageHero
         crumbs={[{ name: "Results", path: "/results" }]}
         eyebrow="Results"
-        title={<>Businesses that AI <span className="text-gradient">now recommends</span></>}
-        answer={`${siteConfig.name} gets businesses named in ChatGPT, Gemini, Perplexity and Google AI answers. These case studies show the starting point, exactly what changed and the results three to six months later.`}
+        title={<>The results: AI <span className="text-gradient">starts recommending you</span></>}
+        answer={`Across six industries, ${siteConfig.name} clients raised their AI Visibility Score by an average of ${avgLift} points and became a top pick in ChatGPT, Gemini, Perplexity and Google AI answers within three to six months.`}
       >
         <span className="illus-pill"><Info className="size-3.5" aria-hidden /> Illustrative examples based on typical engagements</span>
         <dl className="bento-card mt-8 grid w-full max-w-4xl grid-cols-2 rounded-[24px] py-6 md:grid-cols-4">
@@ -87,7 +94,7 @@ export default function ResultsPage() {
                   </div>
                 ))}
               </dl>
-              <Link href={`/results/${featured.slug}`} className="group mt-6 inline-flex w-fit items-center gap-1.5 font-medium text-primary">
+              <Link href={`/case-studies/${featured.slug}`} className="group mt-6 inline-flex w-fit items-center gap-1.5 font-medium text-primary">
                 Read the full case study <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </div>
@@ -99,14 +106,80 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <section className="section pt-0" aria-labelledby="all-cases">
-        <div className="container-site">
-          <SectionHeader id="all-cases" eyebrow="Case studies" title={<>Every industry, <span className="text-gradient">the same playbook</span></>} subtitle="If customers ask AI who to choose in your category, the same approach applies. Pick an industry or read them all." />
-          <ResultsGrid items={caseStudies} />
+      {/* The average climb */}
+      <section className="section pt-0" aria-labelledby="climb-title">
+        <div className="container-site grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div data-reveal>
+            <p className="eyebrow">The average client</p>
+            <h2 id="climb-title" className="h2 mt-3">From barely mentioned to a <span className="text-gradient">top pick</span></h2>
+            <p className="mt-4 text-lg text-text">Averaged across every case, the AI Visibility Score climbs from {avgSeries[0]} to {avgSeries.at(-1)} in {MONTHS} months. The first mentions show up early, then the gains compound as reviews, citations and content build.</p>
+            <ul className="mt-6 space-y-3 text-[15px] text-text">
+              <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />Month 1 to 2: business data fixed everywhere AI looks</li>
+              <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />Month 2 to 4: answer-first content and review momentum</li>
+              <li className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />Month 4 to 6: named first for the prompts that bring buyers</li>
+            </ul>
+          </div>
+          <div className="bento-card rounded-[28px] p-3" data-reveal>
+            <ScoreClimb series={avgSeries} from={avgSeries[0]} to={avgSeries.at(-1)!} timeframe={`${MONTHS} months`} id="avg-climb" />
+          </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="method-title">
+      {/* Outcomes by industry */}
+      <section className="section pt-0" aria-labelledby="outcomes-title">
+        <div className="container-site">
+          <SectionHeader id="outcomes-title" eyebrow="By industry" title={<>The same lift, <span className="text-gradient">in every category</span></>} subtitle="One headline outcome from each case study. Open any card for the full story." />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {caseStudies.map((c, i) => {
+              const out = c.results.find((r) => r.prefix === "+") ?? c.results[0];
+              return (
+                <li key={c.slug} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
+                  <Link href={`/case-studies/${c.slug}`} className="case-card group bento-card flex h-full flex-col rounded-[24px] p-6">
+                    <span className="flex items-center justify-between">
+                      <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary">{c.industry}</span>
+                      <ArrowUpRight className="size-4 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
+                    </span>
+                    <span className="mt-5 font-display text-5xl font-bold tracking-tight text-ink"><CountUp to={out.to} prefix={out.prefix} suffix={out.suffix} /></span>
+                    <span className="mt-1 text-[15px] text-text">{out.label}</span>
+                    <span className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4 text-sm text-muted">
+                      <span className="truncate">{c.after.picks[0]} · {c.city}</span>
+                      <span className="shrink-0 whitespace-nowrap font-display tabular"><span className="line-through decoration-1">{c.headline.from}</span> <span className="font-semibold text-ink">{c.headline.to}</span></span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Prompts flipped to #1 */}
+      <section className="section pt-0" aria-labelledby="flips-title">
+        <div className="container-site">
+          <SectionHeader id="flips-title" eyebrow="Prompts won" title={<>Buyer questions where clients <span className="text-gradient">became #1</span></>} subtitle="The exact prompt, where the business ranked in the AI answer before, and where it ranks now." />
+          <div className="bento-card overflow-hidden rounded-[24px]" data-reveal>
+            <ul className="divide-y divide-border">
+              {flips.map(({ prompt, before, after, c }) => (
+                <li key={c.slug} className="prompt-row grid items-center gap-3 px-5 py-4 sm:grid-cols-[1fr_auto_auto] sm:gap-8">
+                  <span>
+                    <span className="block font-medium text-ink">&ldquo;{prompt}&rdquo;</span>
+                    <span className="text-xs text-muted">{c.after.picks[0]} · {c.industry}, {c.city}</span>
+                  </span>
+                  <span className="text-sm text-muted">Before: <span className="font-medium text-text">{before}</span></span>
+                  <span className="w-fit rounded-full bg-primary px-3 py-1 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgba(245,82,0,.7)]">Now {after}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link href="/case-studies" className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 font-medium text-ink shadow-e1 transition-colors hover:border-primary/40">
+              Read all {caseStudies.length} case studies <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pt-0" aria-labelledby="method-title">
         <div className="container-site">
           <SectionHeader id="method-title" eyebrow="How we measure" title={<>Results you can <span className="text-gradient">check yourself</span></>} subtitle="Every number on this page comes from the same monthly measurement we run for clients." />
           <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -154,7 +227,7 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="results-faq">
+      <section className="section pt-0" aria-labelledby="results-faq">
         <div className="container-site max-w-3xl">
           <SectionHeader id="results-faq" eyebrow="FAQ" title="Questions about results" />
           <FAQList faqs={resultsFaqs} />

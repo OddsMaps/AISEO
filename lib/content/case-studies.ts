@@ -338,3 +338,11 @@ export const resultsFaqs: FAQ[] = [
   { q: "Will this work for my industry?", a: "If customers ask AI who to choose in your category, it can work for you. The examples here cover medspas, dealerships, dental, home services, law firms and restaurants, and the same approach applies to most local and service businesses." },
   { q: "Are these case studies real clients?", a: "The case studies on this page are illustrative examples based on typical engagements. They show the process and the kind of results to look for. Your free AI visibility review shows where your business stands today." },
 ];
+
+export const caseStudyFaqs: FAQ[] = [
+  { q: "What is an AI visibility case study?", a: "It is a step-by-step record of how a business went from not being named by AI assistants to being recommended. Each one shows what ChatGPT and other engines said before, the problems behind it, what changed month by month and the results." },
+  { q: "Are these case studies real clients?", a: "They are illustrative examples based on typical engagements, and each one is labeled that way. They show the process and the kind of results to look for. Your free AI visibility review shows where your own business stands today." },
+  { q: "How do you choose the prompts in each case study?", a: "We use the real questions buyers ask in that category and city, such as \"best Botox near me\" or \"emergency AC repair Phoenix\". The same fixed set is tracked every month so the before and after are comparable." },
+  { q: "Is there a case study for my industry?", a: "The library covers medspas, car dealerships, dental, home services, law firms and restaurants. If customers ask AI who to choose in your category, the same playbook applies, and your free review shows what it would look like for you." },
+  { q: "How long did these results take?", a: "Between three and six months. The first AI mentions usually appear within 30 to 90 days, once business data is consistent and answer-first content is published." },
+];
