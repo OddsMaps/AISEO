@@ -115,7 +115,7 @@ export const features: Feature[] = [
     slug: "local-ai-rankings",
     title: "Local AI Rankings",
     short: "Win the \"near me\" prompts in every market you serve.",
-    metaTitle: "Local AI Rankings: Win \"Near Me\" Prompts in AI Search",
+    metaTitle: "Local AI Rankings: Win \"Near Me\" AI Prompts",
     metaDescription: "Get recommended for \"near me\" questions in ChatGPT, Gemini and Google AI Overviews in every location you serve. Free AI visibility review.",
     h1: "Win the \"near me\" questions in your market",
     answer: "Local AI Rankings tracks and improves how AI engines answer location-based questions, such as \"best Botox near me\" or \"Toyota dealer in Dallas\", for each of your locations. It combines local entity data, reviews and location pages so AI connects your business to the places you serve.",

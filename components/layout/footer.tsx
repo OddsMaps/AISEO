@@ -45,6 +45,8 @@ export function Footer() {
           <span className="pulse-dot size-2 rounded-full bg-green" aria-hidden /> All systems operational
         </span>
         <address className="not-italic md:ml-auto">
+          <span>{siteConfig.contact.address.street}, {siteConfig.contact.address.city}, {siteConfig.contact.address.region} {siteConfig.contact.address.postalCode}</span>
+          <span aria-hidden> · </span>
           <a href={`mailto:${siteConfig.contact.email}`} className="link-underline hover:text-ink">
             {siteConfig.contact.email}
           </a>

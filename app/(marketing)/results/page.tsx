@@ -16,8 +16,8 @@ import { pageMetadata } from "@/lib/seo";
 import { ResultsGrid } from "./results-grid";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Visibility Case Studies: How Businesses Get Recommended by AI",
-  description: "Step-by-step AI visibility case studies: how medspas, dealerships, dentists, law firms, restaurants and home services got recommended by ChatGPT, Gemini and Google AI.",
+  title: "AI Visibility Case Studies: Getting Recommended",
+  description: "Step-by-step AI visibility case studies: how medspas, dealers, dentists, law firms, restaurants and home services got recommended by ChatGPT and Google AI.",
   path: "/results",
 });
 

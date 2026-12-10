@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCaseStudy((await params).slug);
   if (!c) return {};
-  return pageMetadata({ title: `${c.title} | AI visibility case study`, description: c.summary, path: `/results/${c.slug}`, type: "article" });
+  return pageMetadata({ title: c.seoTitle, description: c.seoDescription, path: `/results/${c.slug}`, type: "article" });
 }
 
 function Section({ id, eyebrow, title, children, className }: { id: string; eyebrow: string; title: string; children: React.ReactNode; className?: string }) {
@@ -120,7 +120,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                     <tr key={p.prompt} className="border-b border-border last:border-0">
                       <th scope="row" className="px-4 py-3 text-left font-medium text-ink">&ldquo;{p.prompt}&rdquo;</th>
                       <td className="whitespace-nowrap px-2 py-3 text-right text-xs text-muted line-through decoration-1">{p.before}</td>
-                      <td className="px-4 py-3 text-right"><span className="inline-flex rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">{p.after}</span></td>
+                      <td className="px-4 py-3 text-right"><span className="inline-flex rounded-full bg-[#8a2e00] px-2 py-0.5 text-xs font-bold text-white">{p.after}</span></td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,16 +1,17 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/config";
 import { allRoutes } from "@/lib/routes";
+import { INDEXNOW_KEY } from "@/lib/indexnow";
 
 /**
  * Ping IndexNow (Bing, Yandex and partners) after publishing. Bing's index
  * feeds ChatGPT search and Copilot. Call with POST {"urls": ["/blog/x"]} or
- * {"all": true}, authenticated with header x-indexnow-secret: INDEXNOW_KEY.
+ * {"all": true}, authenticated with header x-indexnow-secret: INDEXNOW_SECRET (or the key).
  */
 export async function POST(req: Request) {
-  const key = process.env.INDEXNOW_KEY;
-  if (!key) return NextResponse.json({ error: "INDEXNOW_KEY not set" }, { status: 500 });
-  if (req.headers.get("x-indexnow-secret") !== key) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const key = INDEXNOW_KEY;
+  // Separate secret so only you can trigger submissions; falls back to the key.
+  if (req.headers.get("x-indexnow-secret") !== (process.env.INDEXNOW_SECRET ?? key)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = (await req.json().catch(() => ({}))) as { urls?: string[]; all?: boolean };
   const paths = body.all ? allRoutes().map((r) => r.path) : (body.urls ?? []);
   if (!paths.length) return NextResponse.json({ error: "No URLs" }, { status: 400 });

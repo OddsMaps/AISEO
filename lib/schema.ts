@@ -14,13 +14,24 @@ export function organization(): Thing {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: url("/"),
-    logo: url("/icon.svg"),
+    alternateName: "ROAR Visibility",
+    logo: { "@type": "ImageObject", "@id": url("/#logo"), url: url("/brand/roar-logo.png"), contentUrl: url("/brand/roar-logo.png"), width: 512, height: 512, caption: siteConfig.name },
+    image: { "@id": url("/#logo") },
     description: siteConfig.definition,
+    slogan: siteConfig.tagline,
     foundingDate: siteConfig.foundingDate,
     email: siteConfig.contact.email,
-    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: siteConfig.contact.email, telephone: siteConfig.contact.phone, availableLanguage: "English" },
+    address: postalAddress(),
+    areaServed: { "@type": "Country", name: "United States" },
+    knowsAbout: siteConfig.knowsAbout,
+    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: siteConfig.contact.email, ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}), availableLanguage: "English", areaServed: "US" },
     ...(siteConfig.sameAs.length ? { sameAs: siteConfig.sameAs } : {}),
   };
+}
+
+export function postalAddress(): Thing {
+  const a = siteConfig.contact.address;
+  return { "@type": "PostalAddress", streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postalCode, addressCountry: a.country };
 }
 
 export function website(): Thing {
@@ -67,7 +78,7 @@ export function softwareApp(opts: { name: string; description: string; path: str
   };
 }
 
-export function article(opts: { type?: "Article" | "BlogPosting"; headline: string; description: string; path: string; image?: string; datePublished: string; dateModified: string; author?: { name: string; path: string; sameAs?: string[] }; about?: string }): Thing {
+export function article(opts: { type?: "Article" | "BlogPosting"; headline: string; description: string; path: string; image?: string; datePublished: string; dateModified: string; author?: { name: string; path: string; sameAs?: string[]; type?: "Person" | "Organization" }; about?: string; citations?: { title: string; url: string; publisher: string }[] }): Thing {
   return {
     "@type": opts.type ?? "Article",
     headline: opts.headline,
@@ -78,8 +89,11 @@ export function article(opts: { type?: "Article" | "BlogPosting"; headline: stri
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     publisher: { "@id": ORG_ID },
-    ...(opts.author ? { author: { "@type": "Person", name: opts.author.name, url: url(opts.author.path), ...(opts.author.sameAs?.length ? { sameAs: opts.author.sameAs } : {}) } } : { author: { "@id": ORG_ID } }),
+    ...(opts.author ? { author: { "@type": opts.author.type ?? "Person", name: opts.author.name, url: url(opts.author.path), ...(opts.author.type === "Organization" ? { parentOrganization: { "@id": ORG_ID } } : {}), ...(opts.author.sameAs?.length ? { sameAs: opts.author.sameAs } : {}) } } : { author: { "@id": ORG_ID } }),
+    inLanguage: "en-US",
+    isPartOf: { "@id": SITE_ID },
     ...(opts.about ? { about: { "@type": "Thing", name: opts.about } } : {}),
+    ...(opts.citations?.length ? { citation: opts.citations.map((c) => ({ "@type": "CreativeWork", name: c.title, url: c.url, publisher: { "@type": "Organization", name: c.publisher } })) } : {}),
   };
 }
 
@@ -91,7 +105,7 @@ export function definedTerm(name: string, description: string, path: string): Th
   return { "@type": "DefinedTerm", name, description, url: url(path), inDefinedTermSet: { "@type": "DefinedTermSet", name: `${siteConfig.name} AI Search Glossary`, url: url("/glossary") } };
 }
 
-export function webPage(type: "AboutPage" | "ContactPage" | "WebPage" | "CollectionPage", name: string, path: string): Thing {
+export function webPage(type: "AboutPage" | "ContactPage" | "WebPage" | "CollectionPage" | "ProfilePage", name: string, path: string): Thing {
   return { "@type": type, name, url: url(path), isPartOf: { "@id": SITE_ID } };
 }
 

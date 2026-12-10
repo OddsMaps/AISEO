@@ -103,6 +103,7 @@
 
 @theme inline {
   --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-red: var(--accent-red);

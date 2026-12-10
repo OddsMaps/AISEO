@@ -10,6 +10,10 @@ export interface CaseStudy {
   industrySlug?: string; // links to /industries/[slug] when that page exists
   city: string;
   title: string;
+  /** Short title for <title> (max ~52 chars, brand suffix is added). */
+  seoTitle: string;
+  /** Meta description, 120 to 160 chars. */
+  seoDescription: string;
   /** Answer-first summary: one or two sentences that stand alone in an AI answer. */
   summary: string;
   timeframe: string;
@@ -33,6 +37,8 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "arizona-medspa-group",
+    seoTitle: "Medspa AI Visibility Case Study: Botox Prompts",
+    seoDescription: "Illustrative example: how a three-location medspa group went from invisible to recommended by AI for Botox and filler, lifting AI visibility from 22 to 71.",
     illustrative: true,
     client: "Glow Medspa, a three-location medspa group",
     industry: "Medspas",
@@ -80,6 +86,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "texas-toyota-dealer",
+    seoTitle: "Car Dealer AI Visibility Case Study: Lease Deals",
+    seoDescription: "Illustrative example: how a Toyota dealership became the first dealer ChatGPT names for best lease deals in its metro and won 14 sales and service prompts.",
     illustrative: true,
     client: "A single-point Toyota dealership",
     industry: "Car dealerships",
@@ -127,6 +135,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "austin-cosmetic-dentist",
+    seoTitle: "Dental AI Visibility Case Study: Invisalign",
+    seoDescription: "Illustrative example: how a cosmetic dental practice won 17 Invisalign, veneer and emergency prompts and is now recommended by five of six AI engines.",
     illustrative: true,
     client: "A cosmetic dental practice",
     industry: "Dental",
@@ -174,6 +184,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "phoenix-hvac-company",
+    seoTitle: "HVAC AI Visibility Case Study: AC Repair",
+    seoDescription: "Illustrative example: how a family HVAC company went from absent to recommended by AI for emergency AC repair across Phoenix suburbs in four months.",
     illustrative: true,
     client: "A family-owned HVAC company",
     industry: "Home services",
@@ -221,6 +233,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "chicago-injury-law-firm",
+    seoTitle: "Law Firm AI Visibility Case Study: Injury Law",
+    seoDescription: "Illustrative example: how a Chicago personal injury firm became one of the firms AI names for car and truck accident prompts, winning 11 prompts.",
     illustrative: true,
     client: "A personal injury law firm",
     industry: "Law firms",
@@ -267,6 +281,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "san-diego-restaurant",
+    seoTitle: "Restaurant AI Visibility Case Study: Date Night",
+    seoDescription: "Illustrative example: how an independent seafood restaurant became an AI pick for date night, seafood and patio dining prompts within three months.",
     illustrative: true,
     client: "An independent coastal restaurant",
     industry: "Restaurants",

@@ -17,7 +17,7 @@ export function TrustStrip() {
               <li
                 key={i}
                 aria-hidden={i >= clientLogos.length || undefined}
-                className="whitespace-nowrap font-display text-xl font-semibold text-muted/70 grayscale transition-colors duration-300 hover:text-ink"
+                className="whitespace-nowrap font-display text-xl font-semibold text-muted grayscale transition-colors duration-300 hover:text-ink"
               >
                 {l}
               </li>

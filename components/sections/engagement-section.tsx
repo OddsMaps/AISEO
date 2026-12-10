@@ -27,7 +27,7 @@ export function EngagementSection() {
           {engagements.map((e, i) => (
             <li key={e.title} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
               <TiltCard className={cn("flex h-full flex-col rounded-[20px] border bg-card p-6 shadow-e1", e.featured ? "gradient-border border-transparent shadow-e2" : "border-border")}>
-                {e.featured && <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-on-primary">Most popular</span>}
+                {e.featured && <span className="absolute -top-3 left-6 rounded-full bg-[#8a2e00] px-3 py-0.5 text-xs font-semibold text-white">Most popular</span>}
                 <h3 className="font-display text-2xl font-semibold text-ink">{e.title}</h3>
                 <p className="mt-2 text-text">{e.body}</p>
                 <p className="mt-6 text-sm font-semibold text-ink">What&apos;s included</p>

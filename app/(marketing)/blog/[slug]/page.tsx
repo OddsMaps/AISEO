@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost, posts } from "@/lib/content/blog";
-import { getAuthor } from "@/lib/content/authors";
+import { authorSchema, getAuthor } from "@/lib/content/authors";
+import { sourcesBySlug } from "@/lib/content/sources";
 import { Breadcrumbs } from "@/components/page/breadcrumbs";
 import { LastUpdated } from "@/components/page/page-hero";
-import { ArticleBody, AuthorBox, TableOfContents, TLDR } from "@/components/page/article";
+import { SourceList, ArticleBody, AuthorBox, TableOfContents, TLDR } from "@/components/page/article";
 import { CTABand } from "@/components/page/cta-band";
 import { RelatedLinks } from "@/components/page/related-links";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  const base = pageMetadata({ title: p.title, description: p.description, path: `/blog/${p.slug}`, type: "article" });
+  const base = pageMetadata({ title: p.seoTitle ?? p.title, description: p.description, path: `/blog/${p.slug}`, type: "article" });
   return { ...base, alternates: { canonical: `/blog/${p.slug}`, types: { "text/markdown": `/blog/${p.slug}.md` } } };
 }
 
@@ -33,7 +34,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <JsonLd
         data={graph(
-          article({ type: "BlogPosting", headline: p.title, description: p.description, path, datePublished: p.date, dateModified: p.updated, author: { name: author.name, path: `/authors/${author.slug}`, sameAs: author.sameAs } }),
+          article({ type: "BlogPosting", headline: p.title, description: p.description, path, datePublished: p.date, dateModified: p.updated, author: authorSchema(author), citations: sourcesBySlug[p.slug] }),
           ...(steps ? [howTo(steps.h2, steps.list!.map((l, i) => ({ name: `Step ${i + 1}`, text: l })))] : []),
         )}
       />
@@ -51,6 +52,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
             <TLDR items={p.tldr} />
             <ArticleBody sections={p.sections} ctaSource={`blog-${p.slug}`} />
+            <SourceList sources={sourcesBySlug[p.slug]} />
             <CTABand source={`blog-${p.slug}-end`} />
             <AuthorBox author={author} />
           </div>
