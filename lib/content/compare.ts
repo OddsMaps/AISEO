@@ -11,7 +11,7 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "ai-seo-tools-compared",
-    title: "AI SEO tools compared",
+    title: "AI SEO tools compared: which one fits your business",
     description: "A fair, table-based look at the types of AI SEO tools available and who each is best for.",
     answer: "AI SEO tools fall into three groups: self-serve AI visibility trackers, content tools that help you write for AI, and done-for-you services that track and fix visibility. The right choice depends on whether you have in-house time to act on the data.",
     head: ["Type", "What you get", "Best for"],

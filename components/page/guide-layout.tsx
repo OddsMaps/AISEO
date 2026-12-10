@@ -2,12 +2,13 @@ import { getAuthor } from "@/lib/content/authors";
 import type { Section } from "@/lib/content/blog";
 import { Breadcrumbs } from "./breadcrumbs";
 import { LastUpdated } from "./page-hero";
-import { ArticleBody, AuthorBox, TableOfContents, TLDR } from "./article";
+import { ArticleBody, AuthorBox, SourceList, TableOfContents, TLDR } from "./article";
+import type { Source } from "@/lib/content/sources";
 import { CTABand } from "./cta-band";
 
 /** Shared long-form layout for the pillar page and cluster guides. */
-export function GuideLayout({ crumbs, title, description, updated, authorSlug, tldr, sections, ctaSource, children, aside }: {
-  crumbs: { name: string; path: string }[]; title: string; description: string; updated: string; authorSlug: string; tldr: string[]; sections: Section[]; ctaSource: string; children?: React.ReactNode; aside?: React.ReactNode;
+export function GuideLayout({ crumbs, title, description, updated, authorSlug, tldr, sections, ctaSource, children, aside, sources }: {
+  crumbs: { name: string; path: string }[]; title: string; description: string; updated: string; authorSlug: string; tldr: string[]; sections: Section[]; ctaSource: string; children?: React.ReactNode; aside?: React.ReactNode; sources?: Source[];
 }) {
   const author = getAuthor(authorSlug)!;
   return (
@@ -25,6 +26,7 @@ export function GuideLayout({ crumbs, title, description, updated, authorSlug, t
           <TLDR items={tldr} />
           <ArticleBody sections={sections} ctaSource={ctaSource} />
           {children}
+          <SourceList sources={sources} />
           <CTABand source={`${ctaSource}-end`} />
           <AuthorBox author={author} />
         </div>

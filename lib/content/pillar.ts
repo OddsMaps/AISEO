@@ -5,7 +5,7 @@ export const pillar = {
   title: "The complete guide to AI search visibility (GEO)",
   description: "Everything local businesses need to know about getting recommended by ChatGPT, Gemini, Perplexity and Google AI Overviews, from how AI picks winners to a step-by-step plan.",
   updated: "2026-12-05",
-  author: "founder",
+  author: "roar-team",
   tldr: [
     "AI search visibility is how often AI assistants recommend your business.",
     "AI answers name two or three businesses, so being included matters more than ranking.",

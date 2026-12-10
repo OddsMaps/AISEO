@@ -45,8 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </FunnelProvider>
         {googleTagId ? (
           <>
-            <Script id="google-tag-init" strategy="afterInteractive">{googleTagInit}</Script>
-            <Script id="google-tag" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`} />
+            <Script id="google-tag-init" strategy="lazyOnload">{googleTagInit}</Script>
+            <Script id="google-tag" strategy="lazyOnload" src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`} />
           </>
         ) : null}
       </body>

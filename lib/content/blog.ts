@@ -2,6 +2,7 @@ export interface Section { h2: string; answer?: string; paras?: string[]; list?:
 export interface Post {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   category: "AI Search" | "Automotive" | "Aesthetics" | "Playbooks";
   date: string;
@@ -22,7 +23,7 @@ export const posts: Post[] = [
     category: "Playbooks",
     date: "2026-11-10",
     updated: "2026-12-01",
-    author: "head-of-strategy",
+    author: "roar-team",
     readMinutes: 8,
     featured: true,
     tldr: [
@@ -42,11 +43,12 @@ export const posts: Post[] = [
   {
     slug: "ai-overviews-for-local-businesses",
     title: "Google AI Overviews: what local businesses need to know",
+    seoTitle: "Google AI Overviews for Local Businesses",
     description: "How Google AI Overviews choose which local businesses to mention, and what you can do to show up in them.",
     category: "AI Search",
     date: "2026-10-22",
     updated: "2026-11-28",
-    author: "founder",
+    author: "roar-team",
     readMinutes: 6,
     tldr: ["AI Overviews summarize answers above the regular results.", "They often cite a handful of sources and name a few businesses.", "Strong Business Profiles, reviews and clear service pages help.", "Classic SEO still feeds AI Overviews."],
     sections: [
@@ -61,7 +63,7 @@ export const posts: Post[] = [
     category: "Automotive",
     date: "2026-09-30",
     updated: "2026-11-15",
-    author: "founder",
+    author: "roar-team",
     readMinutes: 7,
     tldr: ["Buyers ask AI about lease deals, inventory and dealer reputation.", "Marketplaces often win these answers by default.", "Dealers win with structured specials, reviews and local mentions."],
     sections: [
@@ -76,7 +78,7 @@ export const posts: Post[] = [
     category: "Aesthetics",
     date: "2026-09-12",
     updated: "2026-11-02",
-    author: "head-of-strategy",
+    author: "roar-team",
     readMinutes: 5,
     tldr: ["AI needs to see credentials, not just marketing copy.", "Reviews on RealSelf and Google matter.", "Treatment pages should answer real questions directly."],
     sections: [

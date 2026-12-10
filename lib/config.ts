@@ -14,10 +14,28 @@ export const siteConfig = {
   foundingDate: "2026", // TODO
   contact: {
     email: "hello@roarvisibility.com", // TODO: confirm this inbox exists
-    phone: "+1-555-000-0000", // TODO
-    address: "TODO: street, city, state, ZIP",
+    /** Leave empty until there is a real number: a fake phone in schema hurts trust. */
+    phone: "",
+    /** Must match the verified Google Business Profile exactly (NAP consistency). */
+    address: {
+      street: "399 Lafayette St, 7th Floor",
+      city: "New York",
+      region: "NY",
+      postalCode: "10003",
+      country: "US",
+    },
   },
-  sameAs: [] as string[], // TODO: LinkedIn, X, YouTube, Crunchbase, G2...
+  /** Topics the brand should be known for (schema knowsAbout, entity signals for AI). */
+  knowsAbout: [
+    "Generative engine optimization",
+    "AI search visibility",
+    "Answer engine optimization",
+    "ChatGPT recommendations",
+    "Google AI Overviews",
+    "Local SEO",
+    "Structured data",
+  ],
+  sameAs: [] as string[], // Add LinkedIn, X, YouTube, Crunchbase, Google Business Profile URL as they go live
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   /** Real scarcity only. Set to null to hide the badge. */
   MONTHLY_SPOTS_REMAINING: 6 as number | null,

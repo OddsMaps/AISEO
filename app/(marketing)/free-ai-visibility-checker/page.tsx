@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const path = "/free-ai-visibility-checker";
 export const metadata: Metadata = pageMetadata({
-  title: "Free AI Visibility Checker: Does ChatGPT Recommend You?",
+  title: "Free AI Visibility Checker: Does AI Recommend You?",
   description: "Free AI visibility checker. See in 30 seconds whether ChatGPT, Gemini, Perplexity and Google AI recommend your business, and who they name instead.",
   path,
 });

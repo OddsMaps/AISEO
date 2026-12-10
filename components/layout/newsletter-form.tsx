@@ -26,7 +26,7 @@ export function NewsletterForm() {
             <Check className="size-4" /> Subscribed
           </motion.span>
         ) : (
-          <motion.button key="btn" type="submit" exit={{ opacity: 0 }} className="h-10 rounded-full bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover">
+          <motion.button key="btn" type="submit" exit={{ opacity: 0 }} className="h-10 rounded-full bg-[#8a2e00] px-4 text-sm font-semibold text-white hover:bg-[#1a1a1a]">
             Subscribe
           </motion.button>
         )}

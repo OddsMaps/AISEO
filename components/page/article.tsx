@@ -1,3 +1,4 @@
+import type { Source } from "@/lib/content/sources";
 import Link from "next/link";
 import { Lightbulb, UserRound } from "lucide-react";
 import type { Section } from "@/lib/content/blog";
@@ -84,4 +85,21 @@ export function sectionsToMarkdown(title: string, description: string, sections:
     if (s.table) out.push(`| ${s.table.head.join(" | ")} |`, `| ${s.table.head.map(() => "---").join(" | ")} |`, ...s.table.rows.map((r) => `| ${r.join(" | ")} |`), "");
   }
   return out.join("\n");
+}
+
+export function SourceList({ sources }: { sources?: Source[] }) {
+  if (!sources?.length) return null;
+  return (
+    <section aria-labelledby="sources" className="mt-12 border-t border-border pt-8">
+      <h2 id="sources" className="h3 mb-4">Sources and further reading</h2>
+      <ol className="list-decimal space-y-2 pl-5 text-sm text-text">
+        {sources.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} rel="noopener" target="_blank" className="link-underline font-medium text-ink hover:text-primary">{s.title}</a>
+            <span className="text-muted">, {s.publisher}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }

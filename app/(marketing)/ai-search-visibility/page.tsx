@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pillar } from "@/lib/content/pillar";
 import { guides } from "@/lib/content/guides";
-import { getAuthor } from "@/lib/content/authors";
+import { authorSchema, getAuthor } from "@/lib/content/authors";
+import { sourcesBySlug } from "@/lib/content/sources";
 import { GuideLayout } from "@/components/page/guide-layout";
 import { JsonLd } from "@/components/seo/json-ld";
 import { article, graph, howTo } from "@/lib/schema";
@@ -16,8 +17,8 @@ export default function PillarPage() {
   const steps = pillar.sections.find((s) => s.ordered)!;
   return (
     <>
-      <JsonLd data={graph(article({ headline: pillar.title, description: pillar.description, path, datePublished: "2026-11-01", dateModified: pillar.updated, author: { name: author.name, path: `/authors/${author.slug}` } }), howTo(steps.h2, steps.list!.map((l, i) => ({ name: `Step ${i + 1}`, text: l }))))} />
-      <GuideLayout crumbs={[{ name: "AI Search Guide", path }]} title={pillar.title} description={pillar.description} updated={pillar.updated} authorSlug={pillar.author} tldr={pillar.tldr} sections={pillar.sections} ctaSource="pillar"
+      <JsonLd data={graph(article({ headline: pillar.title, description: pillar.description, path, datePublished: "2026-11-01", dateModified: pillar.updated, author: authorSchema(author), citations: sourcesBySlug["ai-search-visibility"] }), howTo(steps.h2, steps.list!.map((l, i) => ({ name: `Step ${i + 1}`, text: l }))))} />
+      <GuideLayout crumbs={[{ name: "AI Search Guide", path }]} title={pillar.title} description={pillar.description} updated={pillar.updated} authorSlug={pillar.author} tldr={pillar.tldr} sections={pillar.sections} sources={sourcesBySlug["ai-search-visibility"]} ctaSource="pillar"
         aside={
           <nav aria-label="Guides" className="rounded-[20px] border border-border bg-card p-5 shadow-e1">
             <p className="mb-3 text-sm font-semibold text-ink">In-depth guides</p>

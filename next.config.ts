@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://roarvisibility.com";
 const canonicalHost = new URL(siteUrl).host;
 const altHost = canonicalHost.startsWith("www.") ? canonicalHost.slice(4) : `www.${canonicalHost}`;
-const indexNowKey = process.env.INDEXNOW_KEY;
 
 const csp = [
   "default-src 'self'",
@@ -36,13 +35,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // One host: 301 the alternate (www / non-www) host to the canonical one.
-    return [{ source: "/:path*", has: [{ type: "host", value: altHost }], destination: `${siteUrl}/:path*`, permanent: true }];
+    return [
+      { source: "/:path*", has: [{ type: "host", value: altHost }], destination: `${siteUrl}/:path*`, permanent: true },
+      // Placeholder person bylines were replaced by the team byline.
+      { source: "/authors/founder", destination: "/authors/roar-team", permanent: true },
+      { source: "/authors/head-of-strategy", destination: "/authors/roar-team", permanent: true },
+    ];
   },
   async rewrites() {
     return [
       { source: "/blog/:slug.md", destination: "/md/blog/:slug" },
       { source: "/guides/:slug.md", destination: "/md/guides/:slug" },
-      ...(indexNowKey ? [{ source: `/${indexNowKey}.txt`, destination: "/indexnow-key" }] : []),
     ];
   },
   async headers() {
