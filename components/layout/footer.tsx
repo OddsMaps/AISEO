@@ -3,6 +3,7 @@ import { footerNav, legalNav } from "@/lib/content/nav";
 import { siteConfig } from "@/lib/config";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
+import { SocialLinks } from "./social-links";
 
 async function CopyrightYear() {
   "use cache";
@@ -17,6 +18,7 @@ export function Footer() {
         <div className="space-y-5">
           <Logo height={26} />
           <p className="max-w-xs text-sm leading-relaxed text-muted">{siteConfig.definition}</p>
+          <SocialLinks />
           <div>
             <p className="mb-2 text-sm font-medium text-ink">AI search tips, monthly</p>
             <NewsletterForm />

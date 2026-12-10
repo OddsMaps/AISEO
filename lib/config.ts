@@ -35,7 +35,13 @@ export const siteConfig = {
     "Local SEO",
     "Structured data",
   ],
-  sameAs: [] as string[], // Add LinkedIn, X, YouTube, Crunchbase, Google Business Profile URL as they go live
+  /** Official profiles. Shown in the footer and used as schema sameAs (entity signals for AI). */
+  social: [
+    { name: "X", handle: "@rankonairesults", url: "https://x.com/rankonairesults" },
+    { name: "Instagram", handle: "@getroar", url: "https://www.instagram.com/getroar" },
+  ],
+  // Add LinkedIn, YouTube, Crunchbase, Google Business Profile URL as they go live
+  sameAs: ["https://x.com/rankonairesults", "https://www.instagram.com/getroar"] as string[],
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   /** Real scarcity only. Set to null to hide the badge. */
   MONTHLY_SPOTS_REMAINING: 6 as number | null,

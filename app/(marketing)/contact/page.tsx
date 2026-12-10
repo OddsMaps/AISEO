@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/config";
 import { faqPage, graph, ORG_ID, organization, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "./contact-form";
+import { SocialLinks } from "@/components/layout/social-links";
 
 export const metadata: Metadata = pageMetadata({
   absoluteTitle: "Contact ROAR | AI Search Visibility Team in New York",
@@ -43,6 +44,7 @@ export default function ContactPage() {
               <p className="flex items-center gap-3 text-text"><Mail className="size-5 text-primary" /><a href={`mailto:${c.email}`} className="hover:text-primary">{c.email}</a></p>
               {c.phone ? <p className="flex items-center gap-3 text-text"><Phone className="size-5 text-primary" /><a href={`tel:${c.phone}`} className="hover:text-primary">{c.phone}</a></p> : null}
               <p className="flex items-start gap-3 text-text"><MapPin className="mt-0.5 size-5 shrink-0 text-primary" /><span>{siteConfig.name}<br />{c.address.street}<br />{c.address.city}, {c.address.region} {c.address.postalCode}</span></p>
+              <SocialLinks className="pt-1" />
             </address>
           </div>
         </div>
