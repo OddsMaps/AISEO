@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, ChevronDown, LineChart as LineIcon, Link2, MessageSquareText, MousePointerClick, TrendingUp, Users } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ChevronDown, LineChart as LineIcon, Link2, MessageSquareText, MousePointerClick, Users } from "lucide-react";
 import { engines } from "@/lib/config";
 import { citations, competitorBars, months, promptRows, shareOfVoice } from "@/lib/content/dashboard";
 import { EngineGlyph } from "@/components/hero/engine-glyph";
+import { Glyph } from "@/components/ui/glyph";
 import { cn } from "@/lib/utils";
 import { LineChart, Sparkline } from "./charts";
 
@@ -37,12 +38,12 @@ export function ProductShowcase() {
   return (
     <div ref={ref} className="relative" data-reveal>
       {/* Floating metric cards */}
-      <motion.div style={{ y: y1 }} className="absolute -left-8 -bottom-16 z-10 hidden items-center gap-3 rounded-[16px] border border-border bg-card px-4 py-3 shadow-e3 xl:flex">
-        <span className="grid size-9 place-items-center rounded-[10px] bg-green/15 text-green-text"><TrendingUp className="size-5" /></span>
+      <motion.div style={{ y: y1 }} className="group absolute -left-8 -bottom-16 z-10 hidden items-center gap-3 rounded-[16px] border border-border bg-card px-4 py-3 shadow-e3 xl:flex">
+        <Glyph kind="chart" size={40} />
         <span><span className="block font-display text-lg font-bold text-ink">+27%</span><span className="text-xs text-muted">visibility this month</span></span>
       </motion.div>
-      <motion.div style={{ y: y2 }} className="absolute -right-8 -top-7 z-10 hidden items-center gap-3 rounded-[16px] border border-border bg-card px-4 py-3 shadow-e3 xl:flex">
-        <span className="grid size-9 place-items-center rounded-[10px] bg-primary-soft text-primary"><MessageSquareText className="size-5" /></span>
+      <motion.div style={{ y: y2 }} className="group absolute -right-8 -top-7 z-10 hidden items-center gap-3 rounded-[16px] border border-border bg-card px-4 py-3 shadow-e3 xl:flex">
+        <Glyph kind="chat" size={40} />
         <span><span className="block font-display text-lg font-bold text-ink">12 new</span><span className="text-xs text-muted">AI mentions</span></span>
       </motion.div>
 

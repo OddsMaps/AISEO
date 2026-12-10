@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export type GlyphKind =
   | "radar" | "bars" | "type" | "stars" | "pin" | "chart"
-  | "grid" | "sparkle" | "road" | "pages" | "book" | "trophy" | "scan";
+  | "grid" | "sparkle" | "road" | "pages" | "book" | "trophy" | "scan" | "chat";
 
 /**
  * ROAR's product glyphs: a fine monoline mark in a hairline square, with one
@@ -71,6 +71,14 @@ const ART: Record<GlyphKind, React.ReactNode> = {
       <rect x="13.5" y="4.5" width="6" height="6" rx="1.5" />
       <rect x="4.5" y="13.5" width="6" height="6" rx="1.5" />
       <rect className="g-acc g-pop" x="13.5" y="13.5" width="6" height="6" rx="1.5" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M7.5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5H11.5L7.5 19.5V16a2.5 2.5 0 0 1-2.5-2.5V7a2.5 2.5 0 0 1 2.5-2.5z" />
+      <path className="g-bar" d="M9 9h6" />
+      <path className="g-bar" style={{ animationDelay: "-.6s" }} d="M9 12h3.5" />
+      <circle className="g-acc g-blip" cx="19" cy="5" r="1.6" fill="currentColor" stroke="none" />
     </>
   ),
   sparkle: (
