@@ -1,6 +1,8 @@
 "use client";
 import { Glyph } from "@/components/ui/glyph";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,6 +19,9 @@ export function MobileNav() {
   const [section, setSection] = useState<string | null>(null);
   const pathname = usePathname();
   const funnel = useFunnel();
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- portal target exists only after mount
+  useEffect(() => setMounted(true), []);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close the menu after navigation
   useEffect(() => setOpen(false), [pathname]);
@@ -43,6 +48,8 @@ export function MobileNav() {
           <span className={cn("absolute left-0 top-3 h-0.5 w-5 rounded bg-current transition-transform duration-300 ease-standard", open && "-translate-y-[6px] -rotate-45")} />
         </span>
       </button>
+      {mounted &&
+        createPortal(
       <AnimatePresence>
         {open && (
           <motion.div
@@ -51,8 +58,16 @@ export function MobileNav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bg px-6 pb-8 pt-20"
+            className="fixed inset-0 z-[80] flex flex-col overflow-y-auto bg-bg px-6 pb-8 pt-20"
           >
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setOpen(false)}
+              className="absolute right-5 top-5 grid size-11 place-items-center rounded-full text-ink hover:bg-surface"
+            >
+              <X className="size-5" />
+            </button>
             <ul className="flex-1 divide-y divide-border">
               {mainNav.map((item) => (
                 <li key={item.title}>
@@ -90,7 +105,7 @@ export function MobileNav() {
                 </Link>
               </li>
             </ul>
-            <div className="mt-6 flex items-center justify-between">
+            <div className="mt-6 flex shrink-0 items-center justify-between">
               <span className="text-sm text-muted">Theme</span>
               <ThemeToggle />
             </div>
@@ -98,7 +113,7 @@ export function MobileNav() {
               size="xl"
               variant="glow"
               arrow
-              className="mt-4 w-full"
+              className="mt-4 w-full shrink-0"
               onClick={() => {
                 setOpen(false);
                 funnel.open({ sourceSection: "mobile-menu" });
@@ -108,7 +123,9 @@ export function MobileNav() {
             </Button>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body,
+        )}
     </div>
   );
 }

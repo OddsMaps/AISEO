@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export type GlyphKind =
   | "radar" | "bars" | "type" | "stars" | "pin" | "chart"
-  | "grid" | "sparkle" | "road" | "pages" | "book" | "trophy" | "scan" | "chat";
+  | "grid" | "sparkle" | "road" | "pages" | "book" | "trophy" | "scan" | "chat" | "users" | "list";
 
 /**
  * ROAR's product glyphs: a fine monoline mark in a hairline square, with one
@@ -79,6 +79,22 @@ const ART: Record<GlyphKind, React.ReactNode> = {
       <path className="g-bar" d="M9 9h6" />
       <path className="g-bar" style={{ animationDelay: "-.6s" }} d="M9 12h3.5" />
       <circle className="g-acc g-blip" cx="19" cy="5" r="1.6" fill="currentColor" stroke="none" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" />
+      <circle className="g-acc g-blip" cx="16.5" cy="9" r="2.2" fill="currentColor" stroke="none" />
+      <path className="g-draw" pathLength={1} d="M16 14.3c2.3.2 3.9 1.8 4.5 4.7" />
+    </>
+  ),
+  list: (
+    <>
+      <path d="M9 6.5h10M9 12h10M9 17.5h6" />
+      <circle cx="5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" />
+      <circle className="g-acc g-blip" cx="5" cy="17.5" r="1.3" fill="currentColor" stroke="none" />
     </>
   ),
   sparkle: (

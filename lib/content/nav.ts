@@ -28,20 +28,21 @@ export const resourceNav: NavItem[] = [
   { title: "AI Search Guide", href: "/ai-search-visibility", description: "The complete guide to AI visibility.", glyph: "book" },
   { title: "Case Studies", href: "/results", description: "How clients got recommended.", glyph: "trophy" },
   { title: "Free AI Visibility Check", href: "/free-ai-visibility-checker", description: "See what AI says about you.", glyph: "scan" },
+  { title: "Agencies", href: "/agencies", description: "Partner with us or white-label ROAR.", glyph: "users" },
+  { title: "Glossary", href: "/glossary", description: "AI search terms, explained simply.", glyph: "list" },
 ];
 
 export const mainNav = [
   { title: "Product", items: productNav },
   { title: "Industries", items: industryNav },
   { title: "Results", href: "/results" },
-  { title: "Agencies", href: "/agencies" },
   { title: "Resources", items: resourceNav },
 ] as const;
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   { title: "Product", items: productNav },
   { title: "Industries", items: industryNav },
-  { title: "Resources", items: [...resourceNav, { title: "Glossary", href: "/glossary" }] },
+  { title: "Resources", items: resourceNav.filter((i) => i.href !== "/agencies") },
   {
     title: "Company",
     items: [
