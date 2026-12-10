@@ -1,38 +1,38 @@
 /**
- * Free scan result: a quick, real audit of the business's Google Business
- * Profile and the nearby businesses competing for the same customers.
- * Every number here comes from Google Maps data. Nothing is simulated.
+ * Free scan result: a quick, real audit of a business's local presence and
+ * the nearby businesses competing for the same customers. Site checks come
+ * from the visitor's own homepage; places come from OpenStreetMap. Nothing
+ * is simulated.
  */
 
 export type ThreatLevel = "High" | "Medium" | "Low";
 
+export type CheckId = "maps_link" | "schema" | "address" | "phone" | "hours" | "listed" | "listing_complete";
+
 export interface ProfileCheck {
-  id: "found" | "rating" | "reviews" | "website" | "phone" | "hours" | "photos";
+  id: CheckId;
   label: string;
   pass: boolean;
   detail: string;
 }
 
-export interface BusinessProfile {
+export interface BusinessInfo {
   name: string;
-  address: string;
-  category: string;
-  mapsUrl?: string;
-  rating: number | null;
-  reviews: number;
-  /** Google returns at most 10 photo references, so 10 means "10 or more". */
-  photos: number;
-  hasPhone: boolean;
-  hasHours: boolean;
-  websiteLinked: boolean;
+  address?: string;
+  /** Human label, e.g. "Dentist". */
+  category?: string;
+  /** OpenStreetMap listing URL, when the business is on the map. */
+  mapUrl?: string;
+  onMap: boolean;
+  /** Rating the business publishes on its own site (schema.org AggregateRating). */
+  selfRating?: { rating: number; count: number };
 }
 
 export interface Competitor {
   name: string;
   address: string;
-  mapsUrl?: string;
-  rating: number | null;
-  reviews: number;
+  mapUrl: string;
+  website?: string;
   distanceKm: number;
   threat: ThreatLevel;
   /** One plain sentence on why they are (or are not) a threat. */
@@ -43,18 +43,21 @@ export interface ScanResult {
   domain: string;
   scannedAt: string;
   /**
-   * ok: profile found and audited.
-   * no_profile: no Google Business Profile could be linked to the website.
-   * unavailable: the lookup could not run right now (no key, quota reached).
+   * ok: business placed on the map, competitors checked.
+   * no_location: site checked, but the business could not be placed on a map.
+   * unavailable: the scan could not run right now.
    */
-  status: "ok" | "no_profile" | "unavailable";
-  /** Profile strength 0-100, from the checks below. 0 when no profile. */
+  status: "ok" | "no_location" | "unavailable";
+  /** Whether the homepage could be read. */
+  siteRead: boolean;
+  /** Local presence score 0-100, from the checks. */
   score: number;
-  label: "Strong" | "Needs work" | "Weak" | "Not found" | "Unavailable";
-  business?: BusinessProfile;
+  label: "Strong" | "Needs work" | "Weak" | "Unavailable";
+  business?: BusinessInfo;
   checks: ProfileCheck[];
-  /** Real nearby competitors, biggest threat first. */
+  /** Real nearby competitors in the same category, biggest threat first. */
   competitors: Competitor[];
-  /** How many same-category businesses were found nearby. */
+  /** How many same-category businesses were found in the search radius. */
   competitorsFound: number;
+  radiusMi: number;
 }

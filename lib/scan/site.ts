@@ -17,6 +17,22 @@ export interface SiteIdentity {
   altNames: string[];
   city?: string;
   phone?: string;
+  /** Full street address from the site's business schema, if any. */
+  address?: string;
+  /** schema.org @type values found on business entities, e.g. "Dentist". */
+  schemaTypes: string[];
+  /** Whether the homepage could be read at all. */
+  read: boolean;
+  /** Local signals found on the homepage. */
+  signals: {
+    mapsLink: boolean;
+    businessSchema: boolean;
+    phone: boolean;
+    address: boolean;
+    hours: boolean;
+  };
+  /** Rating the business publishes in its own AggregateRating schema. */
+  selfRating?: { rating: number; count: number };
 }
 
 function isPrivateIp(ip: string): boolean {
@@ -92,8 +108,20 @@ function* walk(node: unknown): Generator<Json> {
   }
 }
 
-function fromJsonLd(html: string): { name?: string; city?: string; phone?: string } {
-  const out: { name?: string; city?: string; phone?: string } = {};
+interface LdInfo {
+  name?: string;
+  city?: string;
+  phone?: string;
+  address?: string;
+  types: string[];
+  hours: boolean;
+  rating?: { rating: number; count: number };
+}
+
+const BUSINESS_TYPE = /Business|Organization|Store|Dealer|Clinic|Dentist|Restaurant|Spa|Physician|Service|Office|Agency|Salon|Contractor|Plumber|Electrician|Attorney|Hotel|Shop|Center|Practice/i;
+
+function fromJsonLd(html: string): LdInfo {
+  const out: LdInfo = { types: [], hours: false };
   const blocks = html.match(/<script[^>]+application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) ?? [];
   for (const block of blocks) {
     const body = block.replace(/^<script[^>]*>/i, "").replace(/<\/script>$/i, "");
@@ -104,17 +132,37 @@ function fromJsonLd(html: string): { name?: string; city?: string; phone?: strin
       continue;
     }
     for (const o of walk(data)) {
-      const type = ([] as unknown[]).concat(o["@type"] ?? []).join(" ");
-      if (!/Business|Organization|Store|Dealer|Clinic|Dentist|Restaurant|Spa|Physician|Service|Office|Agency/i.test(type)) continue;
+      const types = ([] as unknown[]).concat(o["@type"] ?? []).filter((t): t is string => typeof t === "string");
+      if (!types.some((t) => BUSINESS_TYPE.test(t)) || types.includes("WebSite") || types.includes("WebPage")) continue;
+      out.types.push(...types);
       if (!out.name && typeof o.name === "string") out.name = decode(o.name);
       if (!out.phone && typeof o.telephone === "string") out.phone = o.telephone;
-      const addr = o.address as Json | Json[] | undefined;
+      if (o.openingHours || o.openingHoursSpecification) out.hours = true;
+      const addr = o.address as Json | Json[] | string | undefined;
       const a = Array.isArray(addr) ? addr[0] : addr;
-      if (!out.city && a && typeof a === "object" && typeof a.addressLocality === "string") out.city = a.addressLocality;
+      if (typeof a === "string" && !out.address) out.address = a;
+      else if (a && typeof a === "object") {
+        if (!out.city && typeof a.addressLocality === "string") out.city = a.addressLocality;
+        if (!out.address) {
+          const parts = [a.streetAddress, a.addressLocality, a.addressRegion, a.postalCode].filter((x) => typeof x === "string" && x);
+          if (parts.length >= 2) out.address = parts.join(", ");
+        }
+      }
+      const agg = o.aggregateRating as Json | undefined;
+      if (!out.rating && agg && typeof agg === "object") {
+        const rating = Number(agg.ratingValue);
+        const count = Number(agg.reviewCount ?? agg.ratingCount ?? 0);
+        const best = Number(agg.bestRating ?? 5) || 5;
+        if (rating > 0 && count > 0) out.rating = { rating: Math.round((rating / best) * 5 * 10) / 10, count };
+      }
     }
   }
+  out.types = [...new Set(out.types)];
   return out;
 }
+
+const MAPS_LINK = /(?:google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|g\.page\/|business\.google\.com|google\.com\/maps\/embed|g\.co\/kgs)/i;
+const STREET = /\b\d{1,6}\s+(?:[A-Z][\w.'-]*\s){1,4}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Drive|Ln|Lane|Way|Pkwy|Parkway|Hwy|Highway|Ct|Court|Pl|Place|Sq|Square|Ter|Terrace|Cir|Circle)\b/;
 
 /** "Joe's Plumbing | Best Plumber in Austin" -> ["Joe's Plumbing", "Best Plumber in Austin"] */
 function titleParts(title: string): string[] {
@@ -130,7 +178,13 @@ export function nameFromDomain(domain: string): string {
 }
 
 export async function readSiteIdentity(domain: string): Promise<SiteIdentity> {
-  const fallback: SiteIdentity = { name: nameFromDomain(domain), altNames: [] };
+  const fallback: SiteIdentity = {
+    name: nameFromDomain(domain),
+    altNames: [],
+    schemaTypes: [],
+    read: false,
+    signals: { mapsLink: false, businessSchema: false, phone: false, address: false, hours: false },
+  };
   if (!(await isPublicHost(domain))) return fallback;
   const html = (await readHtml(`https://${domain}/`)) ?? (await readHtml(`https://www.${domain}/`));
   if (!html) return fallback;
@@ -139,13 +193,25 @@ export async function readSiteIdentity(domain: string): Promise<SiteIdentity> {
   const site = meta(html, "og:site_name");
   const rawTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
   const parts = rawTitle ? titleParts(decode(rawTitle)) : [];
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
 
-  const names = [site, ld.name, ...parts].filter((n): n is string => !!n);
+  const names = [ld.name, site, ...parts].filter((n): n is string => !!n);
   const unique = [...new Set(names)];
   return {
     name: unique[0] ?? fallback.name,
     altNames: unique.slice(1, 3),
     city: ld.city,
     phone: ld.phone,
+    address: ld.address,
+    schemaTypes: ld.types,
+    read: true,
+    signals: {
+      mapsLink: MAPS_LINK.test(html),
+      businessSchema: ld.types.length > 0,
+      phone: !!ld.phone || /href=["']tel:/i.test(html),
+      address: !!ld.address || STREET.test(text),
+      hours: ld.hours || /\b(?:hours|open)\b[^.]{0,80}\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b/i.test(text),
+    },
+    selfRating: ld.rating,
   };
 }
