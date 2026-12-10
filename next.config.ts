@@ -7,11 +7,11 @@ const indexNowKey = process.env.INDEXNOW_KEY;
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.posthog.com https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.posthog.com https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google.com https://*.gstatic.com https://icons.duckduckgo.com https://www.facebook.com",
+  "img-src 'self' data: blob: https://www.google.com https://*.gstatic.com https://*.google-analytics.com https://*.googletagmanager.com https://icons.duckduckgo.com https://www.facebook.com",
   "font-src 'self'",
-  "connect-src 'self' https://*.google-analytics.com https://*.posthog.com https://www.facebook.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.posthog.com https://www.facebook.com",
   "frame-src https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
