@@ -46,7 +46,7 @@ export function CaseStudiesGrid({ items }: { items: CaseStudy[] }) {
         <AnimatePresence mode="popLayout">
           {shown.map((c, i) => (
             <motion.li key={c.slug} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }}>
-              <Link href={`/case-studies/${c.slug}`} className="case-card group bento-card flex h-full flex-col overflow-hidden rounded-[28px] p-2">
+              <Link href={`/case-studies/${c.slug}`} data-cursor="Read" className="case-card group bento-card flex h-full flex-col overflow-hidden rounded-[28px] p-2">
                 {/* Cover: dark silk, the score and a glowing climb */}
                 <div className="forest relative isolate aspect-[16/11] overflow-hidden rounded-[22px]">
                   <Image src={ART[i % ART.length]} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="-z-10 object-cover opacity-80 transition-transform duration-[1400ms] ease-standard group-hover:scale-110" />

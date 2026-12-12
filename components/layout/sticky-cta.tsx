@@ -32,6 +32,7 @@ export function StickyCTA() {
           animate={{ y: 0 }}
           exit={{ y: "110%" }}
           transition={{ type: "spring", stiffness: 400, damping: 34 }}
+          style={{ viewTransitionName: "sticky-cta" }}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/90 p-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden"
         >
           <button type="button" onClick={() => open({ sourceSection: "mobile-sticky" })} className="sheen relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-primary font-medium text-on-primary shadow-e2">
