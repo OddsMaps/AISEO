@@ -24,8 +24,8 @@ export function IndustriesSection() {
           {examples.map((ind, i) => (
             <li key={ind.slug} data-reveal style={{ "--reveal-i": i } as React.CSSProperties}>
               <TiltCard className="group/ind forest h-full overflow-hidden rounded-[22px] shadow-e3">
-                <Link href={`/industries/${ind.slug}`} className="relative flex h-full min-h-[440px] flex-col p-7">
-                  <Image src={ART[i]} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover opacity-80 transition-transform duration-[1200ms] ease-standard group-hover/ind:scale-110" />
+                <Link href={`/industries/${ind.slug}`} data-cursor="Open" className="relative flex h-full min-h-[440px] flex-col p-7">
+                  <Image src={ART[i]} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="media-parallax object-cover opacity-80 transition-transform duration-[1200ms] ease-standard group-hover/ind:scale-110" />
                   <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,18,18,0.15),rgba(20,18,18,0.55)_45%,rgba(20,18,18,0.95))]" />
                   <div className="relative flex items-center justify-between">
                     <span className="font-mono text-xs tracking-[0.2em] text-white/70">EXAMPLE 0{i + 1}</span>
@@ -55,7 +55,7 @@ export function IndustriesSection() {
           <li data-reveal style={{ "--reveal-i": 2 } as React.CSSProperties}>
             <TiltCard className="group/ind forest h-full overflow-hidden rounded-[22px] shadow-e3">
               <Link href="/industries" className="relative flex h-full min-h-[440px] flex-col p-7">
-                <Image src="/art/silk-dark-3.webp" alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover opacity-80 transition-transform duration-[1200ms] ease-standard group-hover/ind:scale-110" />
+                <Image src="/art/silk-dark-3.webp" alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="media-parallax object-cover opacity-80 transition-transform duration-[1200ms] ease-standard group-hover/ind:scale-110" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,18,18,0.15),rgba(20,18,18,0.55)_45%,rgba(20,18,18,0.95))]" />
                 <div className="relative flex items-center justify-between">
                   <span className="font-mono text-xs tracking-[0.2em] text-white/70">YOUR BUSINESS</span>

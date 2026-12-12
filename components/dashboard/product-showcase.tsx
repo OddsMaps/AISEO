@@ -36,7 +36,7 @@ export function ProductShowcase() {
   const y2 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-20, 50]);
 
   return (
-    <div ref={ref} className="relative" data-reveal>
+    <div ref={ref} className="showcase-stage relative" data-reveal>
       {/* Floating metric cards */}
       <motion.div style={{ y: y1 }} className="group absolute -left-8 -bottom-16 z-10 hidden items-center gap-3 rounded-[16px] border border-border bg-card px-4 py-3 shadow-e3 xl:flex">
         <Glyph kind="chart" size={40} />
@@ -47,7 +47,7 @@ export function ProductShowcase() {
         <span><span className="block font-display text-lg font-bold text-ink">12 new</span><span className="text-xs text-muted">AI mentions</span></span>
       </motion.div>
 
-      <div className="overflow-hidden rounded-[24px] border border-border bg-card shadow-e3">
+      <div className="showcase-frame overflow-hidden rounded-[24px] border border-border bg-card shadow-e3" data-cursor="Explore">
         {/* Browser chrome */}
         <div className="flex items-center gap-2 border-b border-border bg-surface px-4 py-3">
           <span className="size-3 rounded-full bg-red/60" />

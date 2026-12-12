@@ -4,6 +4,7 @@ import Script from "next/script";
 import { FunnelProvider } from "@/components/funnel/funnel-context";
 import { FunnelModal } from "@/components/funnel/funnel-modal";
 import { RevealObserver } from "@/components/motion/reveal-observer";
+import { Cursor } from "@/components/motion/cursor";
 import { siteConfig } from "@/lib/config";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <FunnelModal />
           <RevealObserver />
+          <Cursor />
         </FunnelProvider>
         {googleTagId ? (
           <>

@@ -71,6 +71,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
         onDark && "forest-nav",
         "fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-500 ease-standard sm:px-5",
