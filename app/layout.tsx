@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import Script from "next/script";
 import { FunnelProvider } from "@/components/funnel/funnel-context";
 import { FunnelModal } from "@/components/funnel/funnel-modal";
+import { AiReferralTracker } from "@/components/analytics/ai-referral-tracker";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { siteConfig } from "@/lib/config";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <FunnelModal />
           <RevealObserver />
+          <AiReferralTracker />
         </FunnelProvider>
         {googleTagId ? (
           <>

@@ -8,7 +8,8 @@ export type AnalyticsEvent =
   | "lead_partial"
   | "lead_submitted"
   | "lead_qualified"
-  | "call_booked";
+  | "call_booked"
+  | "ai_referral";
 
 type Props = Record<string, string | number | boolean | undefined>;
 
