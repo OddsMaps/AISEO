@@ -1,0 +1,20 @@
+{
+  "brand": { "name": "ROAR", "domain": "roarvisibility.com", "aliases": ["ROAR Visibility", "Roar Labs"] },
+  "competitors": [
+    { "name": "Profound", "domain": "tryprofound.com" },
+    { "name": "Semrush", "domain": "semrush.com" },
+    { "name": "Otterly.AI", "domain": "otterly.ai" }
+  ],
+  "category": "AI search visibility agency that gets local businesses recommended by ChatGPT, Gemini and Perplexity",
+  "market": "United States",
+  "facts": {
+    "pricing": "Custom plans only, no public prices. Starts with a free AI visibility review call.",
+    "location": "399 Lafayette St, 7th floor, NoHo, New York, NY",
+    "engines tracked": "ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews, Copilot"
+  },
+  "personas": [
+    "owner of a single-location medspa with a small marketing budget",
+    "marketing director at a multi-rooftop car dealer group",
+    "dental practice owner comparing an agency against a self-serve tool"
+  ]
+}

@@ -6,6 +6,8 @@ export const budgetOptions = ["Under $2K", "$2K–5K", "$5K–15K", "$15K+"] as 
 export const goalOptions = ["More leads & appointments", "Beat a specific competitor", "Show up in AI answers", "Protect & improve reputation"] as const;
 export const roleOptions = ["Owner / Partner", "GM / Director", "Marketing Manager", "Agency"] as const;
 export const timelineOptions = ["ASAP", "Within 30 days", "Within 90 days", "Just researching"] as const;
+// "AI search" is its own answer so AI-sourced leads can be measured separately.
+export const heardOptions = ["AI search (ChatGPT, Gemini, Perplexity...)", "Google search", "Social media", "Referral or word of mouth", "Other"] as const;
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Mind adding your full name?"),
@@ -25,6 +27,7 @@ export const leadSchema = z.object({
   goal: z.enum(goalOptions),
   role: z.enum(roleOptions),
   timeline: z.enum(timelineOptions),
+  heardFrom: z.enum(heardOptions),
   ...contactSchema.shape,
 });
 

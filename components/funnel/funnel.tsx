@@ -11,10 +11,11 @@ import { FaviconPreview } from "@/components/hero/favicon-preview";
 import { ScoreGauge } from "@/components/hero/score-gauge";
 import { siteConfig } from "@/lib/config";
 import { getUtm, track } from "@/lib/analytics";
+import { AI_SOURCE_KEY } from "@/lib/ai-referral";
 import { isQualified, scoreLead } from "@/lib/lead-scoring";
 import { isValidDomain, normalizeDomain } from "@/lib/scan/normalize";
 import {
-  budgetOptions, businessTypes, contactSchema, goalOptions, isFreeEmail, locationOptions, roleOptions, timelineOptions,
+  budgetOptions, businessTypes, contactSchema, goalOptions, isFreeEmail, heardOptions, locationOptions, roleOptions, timelineOptions,
   type PartialAnswers,
 } from "@/lib/funnel-schema";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ import { BookingEmbed } from "./booking-embed";
 
 const STORAGE_KEY = "aiseo-funnel-v1";
 
-type ChoiceKey = "businessType" | "locations" | "budget" | "goal" | "role" | "timeline";
+type ChoiceKey = "businessType" | "locations" | "budget" | "goal" | "role" | "timeline" | "heardFrom";
 type Choice = { value: string; icon: typeof Car };
 
 interface ChoiceStep {
@@ -42,6 +43,7 @@ const ICONS = {
   goal: [TrendingUp, Swords, MessageSquareText, ShieldCheck],
   role: [Crown, Users, Megaphone, Building2],
   timeline: [Zap, Clock, Clock, Target],
+  heardFrom: [Sparkles, Globe, Megaphone, Users, Store],
 };
 const opts = (key: ChoiceKey, values: readonly string[]): Choice[] => values.map((value, i) => ({ value, icon: ICONS[key][i] ?? Store }));
 
@@ -59,6 +61,7 @@ const STEPS: Step[] = [
   { kind: "choice", key: "goal", title: "What's your #1 goal?", options: opts("goal", goalOptions) },
   { kind: "choice", key: "role", title: "What's your role?", options: opts("role", roleOptions) },
   { kind: "choice", key: "timeline", title: "When do you want to start?", options: opts("timeline", timelineOptions) },
+  { kind: "choice", key: "heardFrom", title: "How did you hear about us?", options: opts("heardFrom", heardOptions) },
   { kind: "contact" },
 ];
 
@@ -70,6 +73,7 @@ const REASSURANCE = [
   "Your review will focus on what matters most to you.",
   "So we send the right level of detail.",
   "No pressure. Plenty of clients start by researching.",
+  "Helps us see which channels actually send people our way.",
   "Your data stays private. We never sell it.",
 ];
 
@@ -127,6 +131,7 @@ export function Funnel({ context, onClose, fullPage }: { context: FunnelContext;
       scanScore: context.scanResult?.score,
       ...getUtm(),
       referrer: document.referrer || undefined,
+      aiSource: sessionStorage.getItem(AI_SOURCE_KEY) || undefined,
       landingPage: sessionStorage.getItem("aiseo-landing") ?? location.pathname,
       device: matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop",
       timestamp: new Date().toISOString(),
